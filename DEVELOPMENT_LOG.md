@@ -71,6 +71,11 @@ This file is the current release/priority index. Detailed implementation notes a
 - **PR #450** merged at `09ffae8cb7df03c916c1139cc9dd28c9501ada8c` after both exact-head workflows and Vercel Preview READY; exact-main production READY and smoke run 46152183648 passed.
 - **PR #451** both prior CI runs timed out during rapid repeated fictional text downloads. Reproduced Chromium's download throttle locally (10 successes then timeout on 11th; fresh document succeeds). Isolate each year in a fresh browser page; local isolated 8/9/8 downloads passed, all real file-byte assertions preserved. Reconciled onto #450; full hosted validation required.
 
+- **PR #451** merged at `ff185b224218c9cd5509850ff0b0a2e799105285` after exact-head mandatory checks and Preview READY; production verification separate.
+- **PR #450** merged at `09ffae8cb7df03c916c1139cc9dd28c9501ada8c` after both exact-head workflows and Preview READY; exact-main production READY and smoke run 46152183648 passed.
+- **PR #443** reconciled onto #450; prior mandatory workflows passed, fresh exact-head checks required.
+- PR #443 reconciled onto #451; full hosted checks required.
+
 ## Outstanding priority / safety boundaries
 
 - **#321** browser Back/Forward and deep-link restoration: CLOSED on November 23 after state-normalization and real Chromium Back/Forward coverage (#421/#423); preserve regression coverage and reopen on any reproduced recurrence.
