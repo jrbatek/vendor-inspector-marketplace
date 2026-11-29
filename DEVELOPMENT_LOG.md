@@ -87,6 +87,9 @@ This file is the current release/priority index. Detailed implementation notes a
 - PR #452 previously passed both workflows; reconciled onto #453, fresh validation required. Earlier unrelated Work History target-size failure tracked in #454.
 - PR #452 reconciled onto #455; previously validated application files retained unchanged; fresh exact-head hosted checks required. Issue #154 now closed in GitHub (November 29); causal fix not independently established in this run.
 
+- **PR #452** merged at `85f9562c20753ca0e2881758a4b5023321fa0e54` after both exact-head mandatory workflows and Vercel Preview READY; exact-commit production READY verified. Production smoke separate.
+- Calendar #456 failed both mandatory regression workflows (643/645 passed in Validate application); two Nov 17 source contracts expected the old single-line Shift handler. Update both to require recovery of the focused date before extending; add real Month Shift-click and Shift-arrow recovery coverage, preserving existing invalid-range and no-write tests.
+
 ## Outstanding priority / safety boundaries
 
 - **#321** browser Back/Forward and deep-link restoration: CLOSED on November 23 after state-normalization and real Chromium Back/Forward coverage (#421/#423); preserve regression coverage and reopen on any reproduced recurrence.

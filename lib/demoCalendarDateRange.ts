@@ -17,3 +17,8 @@ export function demoCalendarDateRange(start: string, end: string): string[] {
   if (!Number.isInteger(count) || count < 1 || count > 62) return [];
   return Array.from({length:count},(_,i)=>new Date(first + i * MS_PER_DAY).toISOString().slice(0, 10));
 }
+
+/** A cleared or invalid start field cannot anchor a Shift-selection. Use the real clicked/focused day instead. */
+export function demoCalendarSelectionAnchor(anchor: string, fallback: string): string {
+  return parseIsoDay(anchor) === null ? fallback : anchor;
+}

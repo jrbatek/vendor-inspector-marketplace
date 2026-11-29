@@ -8,7 +8,7 @@ const browser=readFileSync("scripts/smoke-inspector-demo.mjs","utf8");
 test("Month and Week day buttons support arrow navigation with focus and Shift selection",()=>{
  assert.match(calendar,/const onDateArrow=\(event:KeyboardEvent<HTMLButtonElement>,date:string\)=>/);
  assert.match(calendar,/ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7/);
- assert.match(calendar,/if\(event.shiftKey\)extendSelection\(next\)/);
+ assert.match(calendar,/if\(event\.shiftKey\)\{\s*selectionAnchor\.current=demoCalendarSelectionAnchor\(selectionAnchor\.current,date\);\s*extendSelection\(next\);\s*\}/);
  assert.match(calendar,/focusCalendarDate\(next,event\.currentTarget\)/);
  assert.match(calendar,/pendingKeyboardFocus\.current=target\?null:date/);
  assert.match(calendar,/target\?\.focus\(\)/);

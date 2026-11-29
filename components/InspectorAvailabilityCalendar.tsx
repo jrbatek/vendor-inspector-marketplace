@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { clearInspectorAddedDemoAvailability, countProtectedDemoAvailabilityDays, overlapsPrivateDemoEvent } from "@/lib/demoCalendarConflict";
 import { adjacentDemoAssignmentDate } from "@/lib/demoAssignmentNavigation";
-import { demoCalendarDateRange as dateRange } from "@/lib/demoCalendarDateRange";
+import { demoCalendarDateRange as dateRange, demoCalendarSelectionAnchor } from "@/lib/demoCalendarDateRange";
 
 type View = "Month" | "Week" | "List";
 type AvailabilityState = "Available" | "Tentative / Hold" | "Assigned" | "Unavailable" | "Busy";
@@ -160,6 +160,8 @@ export default function InspectorAvailabilityCalendar({ onOpenAssignment }: { on
     setNotice("");
   };
   const extendSelection = (date: string) => {
+    // Shift-click after clearing Start begins a fresh selection on the clicked date.
+    selectionAnchor.current=demoCalendarSelectionAnchor(selectionAnchor.current,date);
     const first=selectionAnchor.current<date?selectionAnchor.current:date;
     const last=selectionAnchor.current>date?selectionAnchor.current:date;
     if(dateRange(first,last).length===0){
@@ -184,7 +186,10 @@ export default function InspectorAvailabilityCalendar({ onOpenAssignment }: { on
       event.key==="Home"?shiftIsoDate(date,-weekday):
       event.key==="End"?shiftIsoDate(date,6-weekday):
       shiftCalendarMonth(date,event.key==="PageUp"?-1:1);
-    if(event.shiftKey)extendSelection(next);
+    if(event.shiftKey){
+      selectionAnchor.current=demoCalendarSelectionAnchor(selectionAnchor.current,date);
+      extendSelection(next);
+    }
     else {selectionAnchor.current=next;setStart(next);setEnd(next);setNotice("");}
     focusCalendarDate(next,event.currentTarget);
     setMonth(next.slice(0,7));
@@ -203,6 +208,7 @@ export default function InspectorAvailabilityCalendar({ onOpenAssignment }: { on
     const next=dates[index];
     event.preventDefault();
     if(event.shiftKey){
+      selectionAnchor.current=demoCalendarSelectionAnchor(selectionAnchor.current,date);
       const first=selectionAnchor.current<next?selectionAnchor.current:next;
       const last=selectionAnchor.current>next?selectionAnchor.current:next;
       if(dateRange(first,last).length===0){

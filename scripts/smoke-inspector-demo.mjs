@@ -739,6 +739,13 @@ try {
   await calendar.getByLabel("Start date").fill("");
   assert(await calendar.locator(".dayPicker[aria-pressed=true]").count() === 0,
     "Blank start date must not highlight calendar days");
+  await calendar.getByRole("button",{name:"Choose 2026-11-29 for availability"}).click({modifiers:["Shift"]});
+  assert(await calendar.getByLabel("Start date").inputValue()==="2026-11-29" && await calendar.getByLabel("End date").inputValue()==="2026-11-29",
+    "Shift-click must recover a cleared Start date");
+  await calendar.getByLabel("Start date").fill("");
+  await calendar.getByRole("button",{name:"Choose 2026-11-29 for availability"}).press("Shift+ArrowRight");
+  assert(await calendar.getByLabel("Start date").inputValue()==="2026-11-29" && await calendar.getByLabel("End date").inputValue()==="2026-11-30",
+    "Shift-arrow must recover a cleared Start date from the focused day");
   await calendar.getByLabel("Start date").fill("2026-09-01");
   await calendar.getByLabel("End date").fill("2026-11-30");
   assert(await calendar.locator(".dayPicker[aria-pressed=true]").count() === 0,
