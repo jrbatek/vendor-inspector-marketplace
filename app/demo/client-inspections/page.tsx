@@ -121,9 +121,9 @@ export default function ClientInspectionsDemo() {
   const actionOwners = Array.from(new Set(ACTIVE_DEMO_INSPECTIONS.flatMap(row => row.actions.map(action => action.owner)))).sort();
   const rows = sortActiveInspections(searchActiveInspections(filterActiveInspectionsByActionDue(filterActiveInspections(ACTIVE_DEMO_INSPECTIONS, filters).filter(row => (!ncrOnly || row.ncrs.some(ncr => ncr.status.startsWith("Open"))) && (!actionOwner || row.actions.some(action => action.owner === actionOwner))), dueOnly), keyword), sort);
   const update = (key: keyof InspectionFilters, value: string) => { const nextFilters={...filters,[key]:value};setFilters(nextFilters);collapseInspectionForFilter({filters:nextFilters}); };
-  const reset = () => { setFilters(EMPTY_INSPECTION_FILTERS); setSort("due"); setDueOnly(false); setNcrOnly(false); setActionOwner(""); setKeyword(""); collapseInspectionForFilter({filters:EMPTY_INSPECTION_FILTERS,sort:"due",dueOnly:false,ncrOnly:false,actionOwner:"",keyword:""}); };
+  const reset = () => { setFilters(EMPTY_INSPECTION_FILTERS); setSort("due"); setDueOnly(false); setNcrOnly(false); setActionOwner(""); setKeyword(""); collapseInspectionForFilter({filters:EMPTY_INSPECTION_FILTERS,sort:"due",dueOnly:false,ncrOnly:false,actionOwner:"",keyword:""}); inspectionShellRef.current?.querySelector<HTMLElement>('[data-inspection-filter="stage"]')?.focus(); };
   const invalidDates = !!(filters.from && filters.to && filters.from > filters.to);
-  const clearInvalidDates = () => { const nextFilters={...filters,from:"",to:""};setFilters(nextFilters);collapseInspectionForFilter({filters:nextFilters}); };
+  const clearInvalidDates = () => { const nextFilters={...filters,from:"",to:""};setFilters(nextFilters);collapseInspectionForFilter({filters:nextFilters}); inspectionShellRef.current?.querySelector<HTMLElement>('[data-inspection-filter="from"]')?.focus(); };
   const actionRegister = activeInspectionActionRegister(rows);
   // Each chip removes one demo-only filter without clearing unrelated criteria.
   const activeFilterChips: { key: string; label: string; clear: () => void }[] = [];

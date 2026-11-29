@@ -627,7 +627,8 @@ try{
  await page.getByLabel("Scheduled from").fill("2027-01-01");
  assert(await page.locator("article.inspection").count()===0,"Empty future date should yield zero inspections");
  assert(await page.getByText("No inspections match these filters").count()===1,"No-results explanation missing");
- await page.getByRole("button",{name:"Show all inspections"}).click();
+ await page.getByRole("button",{name:"Show all inspections"}).press("Enter");
+ assert(await status.evaluate(el=>document.activeElement===el),"Empty-state reset must return keyboard focus to the persistent stage filter");
  assert(await page.locator("article.inspection").count()===7,"Reset should restore all seven inspections");
  await page.getByLabel("Scheduled from").fill("2026-11-10");
  await page.getByLabel("Scheduled through").fill("2026-11-01");
@@ -641,12 +642,14 @@ try{
  assert(await dateWarning.getByRole("button",{name:"Clear dates in warning"}).count()===1,"Invalid dates need directly accessible clear control");
  const warningStyle=await dateWarning.evaluate(element=>{const s=getComputedStyle(element);return {background:s.backgroundColor,border:s.borderTopColor,text:s.color}});
  assert(warningStyle.background==="rgb(254, 242, 242)" && warningStyle.border==="rgb(185, 28, 28)" && warningStyle.text==="rgb(127, 29, 29)", "Invalid-date alert must be visibly legible: "+JSON.stringify(warningStyle));
- await dateWarning.getByRole("button",{name:"Clear dates in warning"}).click();
+ await dateWarning.getByRole("button",{name:"Clear dates in warning"}).press("Enter");
+ assert(await page.getByLabel("Scheduled from").evaluate(el=>document.activeElement===el),"Date warning recovery must return focus to the persistent start-date control");
  assert(await page.getByLabel("Scheduled from").inputValue()===""&&await page.getByLabel("Scheduled through").inputValue()==="", "Warning action must clear only dates");
  assert(await project.inputValue()!==""&&await page.locator("article.inspection").count()===1, "Warning recovery must preserve project selection");
  await page.getByLabel("Scheduled from").fill("2026-11-10");
  await page.getByLabel("Scheduled through").fill("2026-11-01");
- await page.getByRole("button",{name:"Clear invalid date range"}).click();
+ await page.getByRole("button",{name:"Clear invalid date range"}).press("Enter");
+ assert(await page.getByLabel("Scheduled from").evaluate(el=>document.activeElement===el),"Empty-state date recovery must return focus to the persistent start-date control");
  assert(await page.getByLabel("Scheduled from").inputValue()===""&&await page.getByLabel("Scheduled through").inputValue()==="","Invalid-date correction failed to clear both dates");
  assert(await project.inputValue()!==""&&await page.locator("article.inspection").count()===1,"Clearing dates must preserve unrelated project filtering");
  await page.getByRole("button",{name:"Reset filters"}).click();
