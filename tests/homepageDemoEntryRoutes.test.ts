@@ -23,7 +23,14 @@ test("public Explore links open no-login synthetic demo experiences",()=>{
   assert.match(homepage,/Demo experiences use synthetic records/);
 });
 
-test("explicit production actions remain separate from demo exploration",()=>{
-  assert.match(homepage,/href="\/find-inspectors">Find Inspectors/);
-  assert.match(homepage,/href="\/register">Join as an Inspector/);
+test("explicit production actions remain outside audience cards and accessible through live navigation",()=>{
+  assert.ok(homepage.includes('href="/demo/client#natural-language">Request Inspectors (Demo)'));
+  assert.ok(homepage.includes('href="/demo/inspector#opportunities">Explore Opportunities (Demo)'));
+  assert.doesNotMatch(homepage,/href="\/(find-inspectors|register)"/);
+  const nav=fs.readFileSync("components/Nav.tsx","utf8");
+  const login=fs.readFileSync("app/login/page.tsx","utf8");
+  assert.ok(nav.includes('["Find Inspectors", "/find-inspectors"]'));
+  assert.ok(nav.includes('href="/login"'));
+  assert.ok(login.includes(' : "/register"'));
+  assert.ok(login.includes('href={registerHref}'));
 });

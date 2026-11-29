@@ -14,7 +14,8 @@ test("home page uses the exact InspectSource brand line and separates client, ag
   assert.match(home, /For Clients/);
   assert.match(home, /For Agencies/);
   assert.match(home, /For Inspectors/);
-  assert.match(home, /Find Inspectors/);
+  assert.ok(home.includes('href="/demo/client#natural-language">Request Inspectors (Demo)'));
+  assert.match(nav, /\["Find Inspectors", "\/find-inspectors"\]/);
   assert.match(home, /Explore InspectorHub/);
 });
 

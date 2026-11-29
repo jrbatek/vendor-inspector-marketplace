@@ -23,7 +23,7 @@ export default function HomePage() {
             <span>Manage contracts, approvals and payments</span>
           </div>
           <div className="actions">
-            <Link className="button clientButton" href="/find-inspectors">Find Inspectors</Link>
+            <Link className="button clientButton" href="/demo/client#natural-language">Request Inspectors (Demo)</Link>
             <Link className="textLink" href="/demo/client">Explore Client Workspace Demo →</Link>
           </div>
           <div className="demoEntry clientDemo">
@@ -47,7 +47,7 @@ export default function HomePage() {
           </div>
           <div className="actions">
             <Link className="button inspectorButton" href="/demo/inspector">Explore InspectorHub Demo</Link>
-            <Link className="textLink" href="/register">Join as an Inspector →</Link>
+            <Link className="textLink" href="/demo/inspector#opportunities">Explore Opportunities (Demo) →</Link>
           </div>
           <div className="demoEntry inspectorDemo">
             <div>
@@ -63,12 +63,12 @@ export default function HomePage() {
           <p>Coordinate affiliated inspectors, manage capacity and opportunities, and track assigned inspections, reports, and nonconformance follow-up.</p>
           <div className="featureList">
             <span>Resource pool and affiliation management</span>
-            <span>Availability, opportunities, and assignments</span>
+            <span>Mass Resource Connect, opportunities, and assignments</span>
             <span>Contract and commercial visibility</span>
             <span>Inspection reports and NCR follow-up</span>
           </div>
           <div className="actions">
-            <Link className="button agencyButton" href="/demo/agency">Explore Agency Workspace</Link>
+            <Link className="button agencyButton" href="/demo/agency">Explore Agency Workspace Demo</Link>
             <Link className="textLink" href="/demo/agency#resource-pool">Explore Agency Resource Pool →</Link>
           </div>
           <div className="demoEntry agencyDemo">
