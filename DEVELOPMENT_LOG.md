@@ -79,6 +79,9 @@ This file is the current release/priority index. Detailed implementation notes a
 - PR #443 merged at `c32317763d2af742ca8b12550f3c30196c70991c` after both exact-head workflows and Preview READY; production verification pending.
 - PR #453: both workflows failed on two older homepage assertions expecting live links inside demo cards. Updated assertions to require synthetic targets and verify live search, Login and registration remain separately accessible. Reconciled onto #443; hosted checks required.
 
+- PR #453 merged at `104e3da011b0b405bcb235c97f252258a54106da`; both hosted workflows, Preview READY, production READY, seven public synthetic inspections and all nine homepage demo links verified by HTTP.
+- Client Inspections filter recovery: restore focus to persistent stage/start-date control after reset or date correction, including disappearing empty-state controls. Browser regression tests preserve existing seven-record and unrelated-filter assertions. Local Git DNS unavailable; mandatory hosted validation pending.
+
 ## Outstanding priority / safety boundaries
 
 - **#321** browser Back/Forward and deep-link restoration: CLOSED on November 23 after state-normalization and real Chromium Back/Forward coverage (#421/#423); preserve regression coverage and reopen on any reproduced recurrence.
