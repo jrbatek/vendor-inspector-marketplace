@@ -82,6 +82,11 @@ This file is the current release/priority index. Detailed implementation notes a
 - PR #453 merged at `104e3da011b0b405bcb235c97f252258a54106da`; both hosted workflows, Preview READY, production READY, seven public synthetic inspections and all nine homepage demo links verified by HTTP.
 - Client Inspections filter recovery: restore focus to persistent stage/start-date control after reset or date correction, including disappearing empty-state controls. Browser regression tests preserve existing seven-record and unrelated-filter assertions. Local Git DNS unavailable; mandatory hosted validation pending.
 
+- **PR #455** merged at `2b93e3fd6ee90e351ff6c15b905fc788dd0cfcdc`; both mandatory workflows, exact-head Preview READY, production READY, production smoke run 46270154918 and public seven-inspection content passed.
+- PR #453 merged at `104e3da011b0b405bcb235c97f252258a54106da` after both mandatory workflows and exact-head Preview READY; production verification separate.
+- PR #452 previously passed both workflows; reconciled onto #453, fresh validation required. Earlier unrelated Work History target-size failure tracked in #454.
+- PR #452 reconciled onto #455; previously validated application files retained unchanged; fresh exact-head hosted checks required. Issue #154 now closed in GitHub (November 29); causal fix not independently established in this run.
+
 ## Outstanding priority / safety boundaries
 
 - **#321** browser Back/Forward and deep-link restoration: CLOSED on November 23 after state-normalization and real Chromium Back/Forward coverage (#421/#423); preserve regression coverage and reopen on any reproduced recurrence.
