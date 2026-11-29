@@ -76,6 +76,9 @@ This file is the current release/priority index. Detailed implementation notes a
 - **PR #443** reconciled onto #450; prior mandatory workflows passed, fresh exact-head checks required.
 - PR #443 reconciled onto #451; full hosted checks required.
 
+- PR #443 merged at `c32317763d2af742ca8b12550f3c30196c70991c` after both exact-head workflows and Preview READY; production verification pending.
+- PR #453: both workflows failed on two older homepage assertions expecting live links inside demo cards. Updated assertions to require synthetic targets and verify live search, Login and registration remain separately accessible. Reconciled onto #443; hosted checks required.
+
 ## Outstanding priority / safety boundaries
 
 - **#321** browser Back/Forward and deep-link restoration: CLOSED on November 23 after state-normalization and real Chromium Back/Forward coverage (#421/#423); preserve regression coverage and reopen on any reproduced recurrence.

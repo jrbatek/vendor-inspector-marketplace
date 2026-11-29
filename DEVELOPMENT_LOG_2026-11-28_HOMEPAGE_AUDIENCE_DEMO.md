@@ -1,0 +1,3 @@
+# November 28 — Homepage audience-card demo navigation
+
+The public landing page's Client and Inspector action rows still led to live inspector search and registration. Both now point to their own fictional workspace subsections; Agency's primary action explicitly identifies the demo and the feature list describes Mass Resource Connect. Global live navigation and Login remain unchanged. Source contract and production-build HTTP smoke assert all nine card links stay inside their audience's demo in Clients → Inspectors → Agencies order. Exact source anchors and nine links checked before push. Full local checkout failed DNS; authorized hosted validation fallback, exact-head preview and production checks mandatory. No auth, privacy, data, payment or matching changes.

@@ -44,6 +44,20 @@ try {
     if (!body || !body.toLowerCase().includes("inspectsource")) {
       throw new Error(`${route} did not render expected InspectSource content`);
     }
+    if (route === "/") {
+      const cards = Array.from(body.matchAll(/<article\b[^>]*class="[^"]*\baudienceCard\b[^"]*\b(clientCard|inspectorCard|agencyCard)\b[^"]*"[^>]*>([\s\S]*?)<\/article>/g));
+      const audiences = ["client", "inspector", "agency"];
+      if (cards.map(card => card[1]).join(",") !== audiences.map(audience => audience + "Card").join(",")) {
+        throw new Error("Homepage audience order changed");
+      }
+      cards.forEach((card, index) => {
+        const root = "/demo/" + audiences[index];
+        const links = Array.from(card[2].matchAll(/href="([^"]+)"/g), match => match[1]);
+        if (links.length !== 3 || links.some(link => link !== root && !link.startsWith(root + "#"))) {
+          throw new Error("Homepage card routes outside its synthetic workspace: " + root);
+        }
+      });
+    }
     if (route === "/demo/client-inspections" && (body.match(/<article\b[^>]*\bclass="[^"]*\binspection\b/g) || []).length !== 7) {
       throw new Error("Active demo must render exactly seven inspection records");
     }
