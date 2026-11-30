@@ -96,6 +96,12 @@ This file is the current release/priority index. Detailed implementation notes a
 - **PR #457** merged at `d0e608dec6081b5060910ba75efd6ca5d99cf1d1` after exact-head Validate application and Autonomous QA success and Vercel Preview READY. Production confirmation separate.
 - **PR #458** both hosted workflows failed; Validate application regression, typecheck and build passed, but InspectorHub browser test timed out finding a heading inside the comparison card. Scope text matching directly to the comparison article, assert exactly one card, and retain both verification-value assertions plus all cohort privacy checks. Revalidate against #457.
 
+- **PR #458** merged at `867dd26fee2729404c53f92c94186fda991d325e` after exact-head Validate application and Autonomous QA success and Preview READY; production confirmation separate.
+- PR #459 previous exact-head mandatory workflows passed; reconciled onto #458 with unchanged application/test blobs and fresh validation required.
+
+- **PR #457** merged at `d0e608dec6081b5060910ba75efd6ca5d99cf1d1`; exact-head Validate application and Autonomous QA passed, Preview READY and exact-main production READY verified. Both Client Demo HTML routes returned 200 with Open Inspection controls and no login-required shell.
+- Qualifications: clarify fictional region and fit scoring and show already-added unverified sample counts without changing rank, treating uploads as held evidence, or claiming job eligibility. Isolated exact helper strict ES5 compile and six assertions passed; full hosted checks and Preview READY remain mandatory. No live data or production matching changes.
+
 ## Outstanding priority / safety boundaries
 
 - **#321** browser Back/Forward and deep-link restoration: CLOSED on November 23 after state-normalization and real Chromium Back/Forward coverage (#421/#423); preserve regression coverage and reopen on any reproduced recurrence.

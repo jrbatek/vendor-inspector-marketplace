@@ -1,5 +1,7 @@
 import { INSPECTOR_QUALIFICATION_CATALOG, type QualificationCategory } from "./inspector-qualification-catalog";
 
+import { pendingDemoEvidenceCount } from "./qualificationRecommendationEvidence";
+
 export const DEMO_DOCUMENT_AS_OF = "2026-11-05";
 export const MAX_SAMPLE_FILE_BYTES = 5 * 1024 * 1024;
 export type SampleFileMetadata = { name: string; type: string; size: number };
@@ -50,6 +52,6 @@ export function recommendDemoQualifications(region: DemoRegion, focus: Qualifica
     && item.issued <= DEMO_DOCUMENT_AS_OF && item.expires >= DEMO_DOCUMENT_AS_OF).map(item => item.qualificationId));
   return INSPECTOR_QUALIFICATION_CATALOG.filter(item => !held.has(item.id) && (DEMAND[region][item.id] || 0) > 0)
     .map(item => ({ ...item, requestMentions: DEMAND[region][item.id], focusMatch: item.category === focus,
-      score: DEMAND[region][item.id] + (item.category === focus ? 30 : 0) }))
+      score: DEMAND[region][item.id] + (item.category === focus ? 30 : 0), pendingEvidenceCount: pendingDemoEvidenceCount(item.id, evidence) }))
     .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id)).slice(0, 4);
 }
