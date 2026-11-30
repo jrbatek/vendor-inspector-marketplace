@@ -90,6 +90,9 @@ This file is the current release/priority index. Detailed implementation notes a
 - **PR #452** merged at `85f9562c20753ca0e2881758a4b5023321fa0e54` after both exact-head mandatory workflows and Vercel Preview READY; exact-commit production READY verified. Production smoke separate.
 - Calendar #456 failed both mandatory regression workflows (643/645 passed in Validate application); two Nov 17 source contracts expected the old single-line Shift handler. Update both to require recovery of the focused date before extending; add real Month Shift-click and Shift-arrow recovery coverage, preserving existing invalid-range and no-write tests.
 
+- **PR #456** merged at `9e1a9ec377fbc0ba50af2cd6e80ae2df07d4a7e4` after exact-head Validate application and Autonomous QA success and Vercel Preview READY. Production verification separate.
+- **PR #457** reconciled onto #456; prior regression run passed 646/647. The legacy assignment identity assertion required `inspector` to be the final URL parameter; corrected it to require the inspector and new scenario parameter helper in the same PDF URL. Positive and missing-inspector negative controls passed. Full hosted checks and Preview READY required; no live data or auth changes.
+
 ## Outstanding priority / safety boundaries
 
 - **#321** browser Back/Forward and deep-link restoration: CLOSED on November 23 after state-normalization and real Chromium Back/Forward coverage (#421/#423); preserve regression coverage and reopen on any reproduced recurrence.
