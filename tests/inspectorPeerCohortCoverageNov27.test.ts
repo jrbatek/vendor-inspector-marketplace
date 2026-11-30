@@ -17,6 +17,11 @@ test("all eight synthetic filter combinations expose only eligible aggregate com
     visible++;
     assert.equal(summary.size,cohort.size);
     assert.equal(summary.metrics.length,6);
+    const verification=summary.metrics.find(metric=>metric.label==="Profile completeness / verification");
+    assert.equal(verification?.own,"92% complete · 80% of claims verified");
+    assert.equal(verification?.comparison,"Peer medians: 87% complete · 75% of claims verified");
+    assert.match(verification?.guidance??"",/separate fictional indicators/);
+    assert.match(verification?.guidance??"",/uploading a file does not itself verify/);
     assert.equal(summary.ratePercentile,cohort.ratePercentile);
   }
   assert.equal(visible,7);

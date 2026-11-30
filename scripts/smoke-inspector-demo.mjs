@@ -150,6 +150,10 @@ try {
           assert((await status.innerText()).includes(size+" synthetic peers"),"Wrong fictional cohort count");
           assert((await inlineInsights.locator(".rate strong").innerText())===expectedLabels[percentile]+" percentile","Wrong fictional percentile label");
           assert(await inlineInsights.locator(".metrics article").count()===6,"All six aggregate comparison metrics must be present");
+          const verificationMetric=inlineInsights.locator(".metrics article").filter({hasText:"Profile completeness / verification"});
+          assert(await verificationMetric.count()===1,"Exactly one fictional profile verification comparison card must be present");
+          assert((await verificationMetric.innerText()).includes("80% of claims verified"),"Fictional verification status must be distinct from profile completeness");
+          assert((await verificationMetric.innerText()).includes("75% of claims verified"),"Fictional peer verification median must be displayed");
         }
       }
     }

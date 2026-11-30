@@ -93,6 +93,9 @@ This file is the current release/priority index. Detailed implementation notes a
 - **PR #456** merged at `9e1a9ec377fbc0ba50af2cd6e80ae2df07d4a7e4` after exact-head Validate application and Autonomous QA success and Vercel Preview READY. Production verification separate.
 - **PR #457** reconciled onto #456; prior regression run passed 646/647. The legacy assignment identity assertion required `inspector` to be the final URL parameter; corrected it to require the inspector and new scenario parameter helper in the same PDF URL. Positive and missing-inspector negative controls passed. Full hosted checks and Preview READY required; no live data or auth changes.
 
+- **PR #457** merged at `d0e608dec6081b5060910ba75efd6ca5d99cf1d1` after exact-head Validate application and Autonomous QA success and Vercel Preview READY. Production confirmation separate.
+- **PR #458** both hosted workflows failed; Validate application regression, typecheck and build passed, but InspectorHub browser test timed out finding a heading inside the comparison card. Scope text matching directly to the comparison article, assert exactly one card, and retain both verification-value assertions plus all cohort privacy checks. Revalidate against #457.
+
 ## Outstanding priority / safety boundaries
 
 - **#321** browser Back/Forward and deep-link restoration: CLOSED on November 23 after state-normalization and real Chromium Back/Forward coverage (#421/#423); preserve regression coverage and reopen on any reproduced recurrence.
