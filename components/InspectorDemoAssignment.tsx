@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { demoAssignmentReportParams, type DemoAssignmentReportState } from "@/lib/demoAssignmentReport";
 
 const DETAILS: Record<string, { status: string; client: string; vendor: string; location: string; dates: string; scope: string; po: string; completed: string[]; next: string; due: string }> = {
   "LNG Compressor Package": { status: "FAT evidence review", client: "Seabright LNG (synthetic)", vendor: "Bayport Rotating Equipment", location: "Houston, Texas · Test bay 3", dates: "November 12–13, 2026", scope: "Witness mechanical run test and verify compressor release dossier against ITP rev C.", po: "DEMO-PO-4102", completed: ["November 3 · Assignment accepted", "November 4 · FAT procedure and ITP rev C reviewed", "November 5 · Test bay and inspector travel readiness confirmed", "November 13 · Mechanical FAT witnessed; calibration documentation punch item recorded"], next: "Verify missing test-bay calibration certificates and submit the November 12–13 FAT witness report.", due: "November 13, 2026 · 17:00 CST" },
@@ -16,7 +17,7 @@ type AssignmentFinding = { id: string; kind: "NCR" | "Punch item"; status: strin
 const ACTION_SNAPSHOT_DATE = "2026-11-17"; // Fictional immutable demo snapshot, never live task status.
 type AssignmentNextAction = { id: string; action: string; owner: string; due: string; dueIso: string;
   status: "Overdue" | "Awaiting evidence" | "Upcoming" };
-type AssignmentWorkflow = { siteContact: string; equipment: string;
+type AssignmentWorkflow = { siteContact: string; equipment: string; reportState: DemoAssignmentReportState;
   milestones: { name: string; date: string; status: string }[];
   documents: { name: string; status: string }[];
   findings: AssignmentFinding[];
@@ -25,6 +26,7 @@ type AssignmentWorkflow = { siteContact: string; equipment: string;
 /** Scenario-specific synthetic operational evidence. Never connected to an actual inspector or client. */
 const WORKFLOWS: Record<string, AssignmentWorkflow> = {
   "LNG Compressor Package": {
+    reportState: "punch",
     siteContact: "Taylor Lane · FAT coordinator · taylor.lane@example.invalid",
     equipment: "Centrifugal compressor train C-410 · mechanical run test",
     milestones: [
@@ -50,6 +52,7 @@ const WORKFLOWS: Record<string, AssignmentWorkflow> = {
     }],
   },
   "Gulf Horizon Refinery Upgrade": {
+    reportState: "ncr",
     siteContact: "Jordan Ellis · vendor QA lead · jordan.ellis@example.invalid",
     equipment: "Fabricated process piping spools S-17 and S-18 · hydrotest",
     milestones: [
@@ -75,6 +78,7 @@ const WORKFLOWS: Record<string, AssignmentWorkflow> = {
     }],
   },
   "Orion Deepwater Platform": {
+    reportState: "planned",
     siteContact: "Samira Park · package quality engineer · samira.park@example.invalid",
     equipment: "Gas compression module CK-77 · instrumentation and control skid",
     milestones: [
@@ -117,7 +121,8 @@ export default function InspectorDemoAssignment({ project, inspector, onClose }:
     <h3>Documents</h3><p>Fictional document-register statuses only; no live evidence is opened or retrieved.</p>
     <ul className="documents">{workflow.documents.map(doc => <li key={doc.name}><strong>{doc.name}</strong> · {doc.status}</li>)}</ul>
     <p>Synthetic scope, ITP and report example. Demonstration documents carry no contractual authority.</p>
-    <a className="reportLink" href={`/api/demo/report?${new URLSearchParams({ project, supplier: detail.vendor, location: detail.location, id: detail.po, date: detail.dates, inspector })}`} target="_blank" rel="noreferrer">Open synthetic report PDF</a>
+    <p>{workflow.reportState === "planned" ? "Planned checklist only: inspection not yet performed; no release or finding recorded." : workflow.reportState === "punch" ? "FAT report example: calibration evidence outstanding; no final release." : "NCR report example: corrective verification outstanding; no final release."}</p>
+    <a className="reportLink" href={`/api/demo/report?${new URLSearchParams({ project, supplier: detail.vendor, location: detail.location, id: detail.po, date: detail.dates, inspector, ...demoAssignmentReportParams(workflow.reportState) })}`} target="_blank" rel="noreferrer">Open synthetic report PDF</a>
     <h3>Action timeline · Completed actions</h3><ol>{detail.completed.map(action => <li key={action}>{action}</li>)}</ol>
     <h3>Outstanding items / next action</h3>
     <p>{detail.next}</p><p><strong>Next overall due:</strong> {detail.due}</p>

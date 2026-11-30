@@ -12,7 +12,7 @@ test("opened assignments show stage and the current fictional inspector identity
  assert.match(hub,/inspector=\{p\.name\}/);
  assert.match(detail, /<dd>\{inspector\} · synthetic demo profile<\/dd>/);
  assert.match(detail,/Stage · \{detail\.status\}/);
- assert.match(detail,/inspector \}\)/);
+ assert.match(detail,/new URLSearchParams\(\{[^\n]*\binspector,\s*\.\.\.demoAssignmentReportParams\(workflow\.reportState\)\s*\}\)/);
 });
 
 test("assignment actions are clearly legible and keyboard focusable",()=>{
