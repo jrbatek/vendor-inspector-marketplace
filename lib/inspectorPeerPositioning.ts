@@ -17,7 +17,7 @@ export const DEMO_PEER_COHORTS: PeerCohort[] = GEOGRAPHIES.flatMap((geography, r
     { label: "Relevant experience", own: "12 years", comparison: "Peer median 10 years", guidance: "Document relevant equipment, inspection activities and recent project experience." },
     { label: "Travel flexibility", own: region === 0 ? "3 regions" : "2 regions", comparison: "Peer median 2 regions", guidance: "Declare only regions you can serve and keep travel restrictions accurate." },
     { label: "Valid response behavior", own: "92% on time", comparison: "Peer median 88% on time", guidance: "Respond to applicable requests by their stated deadline; an accurate decline is a valid response." },
-    { label: "Profile completeness / verification", own: "92% complete", comparison: "Peer median 87% complete", guidance: "Fill evidence gaps and review verification status. Uploading a file does not itself verify a claim." },
+    { label: "Profile completeness / verification", own: "92% complete · 80% of claims verified", comparison: "Peer medians: 87% complete · 75% of claims verified", guidance: "Completeness measures filled profile fields; verification measures independently checked profile claims. Both are separate fictional indicators, not live qualification status. Fill evidence gaps and review pending verification; uploading a file does not itself verify a claim." },
   ],
 }))));
 
