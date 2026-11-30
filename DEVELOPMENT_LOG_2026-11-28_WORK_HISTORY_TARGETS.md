@@ -1,0 +1,3 @@
+# November 28 — Work History download touch targets
+
+Validate application run 46184091787 for #452 failed at the existing 44px Work History CSV assertion; Autonomous QA passed. The Work History rule had contradictory inline-flex and inline-block declarations. Remove the override and explicitly reserve 46px for download links, with wrapping and no flex shrink. This is a conservative layout correction, not a confirmed reproduction of the hosted failure. Isolated Chromium markup verified CSV and PDF target heights >=44 at 320, 390 and 1280px. Preserve original regression assertion and add report-view link checks. Full checkout DNS unavailable; hosted validation and exact-head Preview required. No production data, auth or financial changes.

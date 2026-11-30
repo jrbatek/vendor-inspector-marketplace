@@ -102,6 +102,13 @@ This file is the current release/priority index. Detailed implementation notes a
 - **PR #457** merged at `d0e608dec6081b5060910ba75efd6ca5d99cf1d1`; exact-head Validate application and Autonomous QA passed, Preview READY and exact-main production READY verified. Both Client Demo HTML routes returned 200 with Open Inspection controls and no login-required shell.
 - Qualifications: clarify fictional region and fit scoring and show already-added unverified sample counts without changing rank, treating uploads as held evidence, or claiming job eligibility. Isolated exact helper strict ES5 compile and six assertions passed; full hosted checks and Preview READY remain mandatory. No live data or production matching changes.
 
+- **PR #459** merged at `96515d21390ff99dc8654915c2beafe87ad75add` after both exact-head mandatory workflows succeeded and Preview READY; production confirmation pending.
+- PR #454: previous exact-head workflows passed. Reconciled onto #459 with application/test blobs unchanged; fresh validation required.
+- **PR #458** merged at `867dd26fee2729404c53f92c94186fda991d325e` after both mandatory workflows and Preview READY; production verification separate.
+- PR #454 previous mandatory workflows passed; reconciled onto #458 with unchanged application/test blobs. Fresh hosted validation required.
+- **PR #457** merged at `d0e608dec6081b5060910ba75efd6ca5d99cf1d1` after exact-head mandatory workflows and Preview READY; exact-main production READY confirmed.
+- **PR #454** previous exact-head mandatory workflows passed; non-overlapping changes reconciled onto #457 preserving all source/test blobs. Fresh exact-head validation required.
+
 ## Outstanding priority / safety boundaries
 
 - **#321** browser Back/Forward and deep-link restoration: CLOSED on November 23 after state-normalization and real Chromium Back/Forward coverage (#421/#423); preserve regression coverage and reopen on any reproduced recurrence.
