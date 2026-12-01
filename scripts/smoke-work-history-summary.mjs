@@ -75,6 +75,8 @@ try {
   assert(await page.locator(".historyPage [role=status]").count() === 1, "Work History should expose only one live results status");
   await page.getByRole("button", { name: "Reports Submitted" }).click();
   assert(await page.getByRole("heading", { name: "Coastal Liquefaction Train 3" }).count() === 2, "Report cards must identify project, not only inspection type");
+  const reportLinkHeights=await page.locator(".historyPage .pdfLink").evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().height));
+  assert(reportLinkHeights.length>0 && reportLinkHeights.every(height=>height>=44),"Report PDF and CSV download controls must retain at least 44px height");
   const href = await page.getByRole("link", { name: "Open sample PDF" }).first().getAttribute("href");
   assert(Boolean(href), "Sample report PDF link missing");
   const pdf = await page.request.get(base + href);
