@@ -119,6 +119,9 @@ This file is the current release/priority index. Detailed implementation notes a
 - **PR #460** merged at `fd104778564520b720aee2ca05b647fd49ea6650` after exact-head Validate application and Autonomous QA success and Preview READY; production confirmation separate.
 - PR #442: reconcile non-overlapping application/test blobs onto #460; preserve exact blob SHAs. Fresh hosted validation and Preview READY required.
 
+- **PR #442** merged at `4dec8c7f4adaab235e61babef28456f15720e903` after exact-head mandatory workflows and Preview READY; exact production deployment READY verified.
+- PR #462: Validate application passed; Autonomous QA failed existing Client mobile stacking assertion. Reconcile non-overlapping smoke/test blobs onto #442 and sample both mobile layout rectangles atomically after media-query application; keep original geometry criteria and add diagnostics. Six isolated geometry cases and 100 response cases passed; full browser revalidation required, no proven application root cause. No live application changes.
+
 ## Outstanding priority / safety boundaries
 
 - **#321** browser Back/Forward and deep-link restoration: CLOSED on November 23 after state-normalization and real Chromium Back/Forward coverage (#421/#423); preserve regression coverage and reopen on any reproduced recurrence.
