@@ -2,7 +2,24 @@ import { spawn } from "node:child_process";
 
 const port = 3100;
 const base = `http://127.0.0.1:${port}`;
-const routes = ["/", "/project-coordinator", "/inspectors", "/client-dashboard", "/demo/client", "/demo/client-inspections", "/demo/inspector-selection-outcomes", "/demo/inspector-documents", "/demo/inspector-work-history", "/demo/inspector-income", "/demo/email-requirements"];
+const routes = ["/", "/project-coordinator", "/inspectors", "/client-dashboard", "/demo/client", "/demo/client-inspections", "/demo/inspector", "/demo/agency", "/demo/inspector-selection-outcomes", "/demo/inspector-documents", "/demo/inspector-work-history", "/demo/inspector-income", "/demo/email-requirements"];
+
+function assertDemoEntrySmoke(route, body) {
+  const html = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  if (route.startsWith("/demo/")) {
+    const buttons = html.match(/<button\b[^>]*\baria-label="Back to top"[^>]*>/g) || [];
+    if (buttons.length !== 1 || !buttons[0].includes('aria-hidden="true"') || !/tabindex="-1"/i.test(buttons[0])) {
+      throw new Error(`${route}: expected one initially hidden, untabbable Back to top control`);
+    }
+  }
+  if (route === "/demo/client" || route === "/demo/client-inspections") {
+    const count = (html.match(/<article\b[^>]*\bclass="[^"]*\binspection\b/g) || []).length;
+    const opens = (html.match(/<button\b[^>]*>Open Inspection \+/g) || []).length;
+    if (count !== 7 || opens !== 7 || html.includes("Log in to view the client workspace") || !html.includes("Seven fictional inspections")) {
+      throw new Error(`${route}: expected seven fictional inspections and seven Open Inspection controls without the live login shell (found ${count}/${opens})`);
+    }
+  }
+}
 
 const child = spawn(
   process.execPath,
@@ -58,9 +75,7 @@ try {
         }
       });
     }
-    if (route === "/demo/client-inspections" && (body.match(/<article\b[^>]*\bclass="[^"]*\binspection\b/g) || []).length !== 7) {
-      throw new Error("Active demo must render exactly seven inspection records");
-    }
+    if (response.ok) assertDemoEntrySmoke(route, body);
     if (route === "/demo/inspector-work-history" && !body.includes("Assignments Performed")) {
       throw new Error("Consolidated synthetic Work History did not render");
     }
