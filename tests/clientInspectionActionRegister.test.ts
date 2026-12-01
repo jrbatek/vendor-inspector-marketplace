@@ -50,3 +50,19 @@ test("server-rendered seven-inspection smoke tolerates React attribute ordering"
   for(const bad of [valid.replace(card,""),valid.replace("Open Inspection +","Open"),valid+back,valid.replace('aria-hidden="true"','aria-hidden="false"'),valid+"Log in to view the client workspace",valid.replace("Seven fictional inspections","")]) assert.throws(()=>verify(route,bad));
  }
 });
+
+test("public demo route smoke rejects redirects and other non-200 responses",()=>{
+ const smoke=readFileSync("scripts/smoke-local.mjs","utf8");
+ const start=smoke.indexOf("function assertPublicDemoResponse(");
+ const end=smoke.indexOf("\nconst child = spawn",start);
+ assert.ok(start>=0 && end>start);
+ const verify=new Function(smoke.slice(start,end)+"\nreturn assertPublicDemoResponse;")() as (route:string,status:number)=>void;
+ for(const route of ["/demo/client","/demo/client-inspections","/demo/inspector","/demo/agency","/demo/client-agency-sourcing","/demo/client-data","/demo/agency-resources","/demo/client-analytics","/demo/client-operations"]){
+  assert.ok(smoke.includes(JSON.stringify(route)));
+  assert.doesNotThrow(()=>verify(route,200));
+  for(const status of [204,301,302,303,307,308,401,403,404,500]) assert.throws(()=>verify(route,status));
+ }
+ // Live routes retain existing behavior, including legitimate auth redirects.
+ assert.doesNotThrow(()=>verify("/client-dashboard",307));
+ assert.match(smoke,/assertPublicDemoResponse\(route, response\.status\)/);
+});

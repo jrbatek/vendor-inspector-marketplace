@@ -395,10 +395,21 @@ try{
  await page.waitForFunction(()=>location.hash==="#contracts" &&
    document.querySelector('a[href="#contracts"]')?.getAttribute("aria-current")==="location");
  await page.setViewportSize({width:390,height:844});
- sideBox=await clientSide.boundingBox();contentBox=await page.locator("#request-inspectors").boundingBox();
+ // Browser Back can leave smooth scrolling in flight during a viewport resize.
+ // Measure both elements in one browser execution so different scroll frames
+ // cannot produce a false overlap. Keep the original stacking/width assertions.
+ await page.waitForFunction(()=>window.matchMedia("(max-width: 980px)").matches &&
+   getComputedStyle(document.querySelector(".clientContinuousSide")).position==="static");
+ const mobileGeometry=await page.evaluate(()=>{
+   const sidebar=document.querySelector(".clientContinuousSide");
+   const content=document.getElementById("request-inspectors");
+   const box=el=>{if(!el)return null;const {x,y,width,height}=el.getBoundingClientRect();return {x,y,width,height};};
+   return {sidebar:box(sidebar),content:box(content),scrollY:window.scrollY,viewport:window.innerWidth};
+ });
+ sideBox=mobileGeometry.sidebar;contentBox=mobileGeometry.content;
  assert(sideBox&&contentBox&&sideBox.y+sideBox.height<contentBox.y+8,
-   "Client mobile sidebar should stack ABOVE continuous content rather than overlap it");
- assert(sideBox.x>=-1&&sideBox.x+sideBox.width<=391,"Client mobile sidebar overflows screen");
+   "Client mobile sidebar should stack ABOVE continuous content rather than overlap it: "+JSON.stringify(mobileGeometry));
+ assert(sideBox.x>=-1&&sideBox.x+sideBox.width<=391,"Client mobile sidebar overflows screen: "+JSON.stringify(mobileGeometry));
  await page.setViewportSize({width:1366,height:900});
  // Standalone URLs remain supported for old shared links, but are no longer the
  // primary Client sidebar navigation architecture.
