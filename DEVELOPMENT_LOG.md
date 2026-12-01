@@ -115,6 +115,10 @@ This file is the current release/priority index. Detailed implementation notes a
 - **PR #461** merged at `2504954f0c8f4c39a7eda6a3f8eaa2081d9d0a4b` after both exact-head mandatory workflows succeeded and Preview READY. Production verification separate.
 - PR #460: both mandatory workflows passed on previous head; reconcile onto #461 with application and test blobs unchanged. Fresh exact-head hosted validation and Preview READY required.
 
+- **PR #461** exact-main production READY confirmed; both public Client Demo routes HTTP 200 with seven Open Inspection controls and no login shell.
+- **PR #460** merged at `fd104778564520b720aee2ca05b647fd49ea6650` after exact-head Validate application and Autonomous QA success and Preview READY; production confirmation separate.
+- PR #442: reconcile non-overlapping application/test blobs onto #460; preserve exact blob SHAs. Fresh hosted validation and Preview READY required.
+
 ## Outstanding priority / safety boundaries
 
 - **#321** browser Back/Forward and deep-link restoration: CLOSED on November 23 after state-normalization and real Chromium Back/Forward coverage (#421/#423); preserve regression coverage and reopen on any reproduced recurrence.
