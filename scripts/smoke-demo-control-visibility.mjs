@@ -532,6 +532,7 @@ try {
         await page.waitForFunction(() => document.querySelector('nav[aria-label="Client Workspace sections"] a[aria-current="location"]')?.textContent?.trim() === "Billing & Payment");
         await page.goForward();
         await page.getByRole("region", { name: "Client Profile" }).waitFor();
+        await page.waitForFunction(() => location.hash === "#profile" && document.querySelector('nav[aria-label="Client Workspace sections"] a[aria-current="location"]')?.textContent?.trim() === "Profile");
         if (await page.getByRole("tablist", { name: "Client operations sections" }).count())
           throw new Error("Redundant in-content client section buttons remain");
         if (errors.length) throw new Error("Client operations keyboard interactions threw: " + errors.join("\\n"));
@@ -598,6 +599,15 @@ try {
       // Every nested Client, Inspector, and Agency demo route inherits a single
       // floating Back to top control. Check real mobile/desktop interaction.
       if (route.startsWith("/demo/") || route === "/email-requirements?demo=1") {
+        // The operations navigation exercise ends on the continuous Client hub.
+        // Start a fresh document at the original route before measuring scroll thresholds;
+        // pending browser-history restoration must not interfere with the independent test.
+        if (route === "/demo/client-operations") {
+          const response = await page.goto(base + route, { waitUntil: "domcontentloaded" });
+          if (response?.status() !== 200 || new URL(page.url()).pathname !== route)
+            throw new Error(route + " did not return to its public standalone route");
+          await page.getByLabel("Invoice status").waitFor({ state: "visible" });
+        }
         // Short report/detail pages must behave correctly once content grows.
         await page.evaluate(() => {
           const spacer = document.createElement("div");

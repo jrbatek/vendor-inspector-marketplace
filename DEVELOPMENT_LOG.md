@@ -122,6 +122,9 @@ This file is the current release/priority index. Detailed implementation notes a
 - **PR #442** merged at `4dec8c7f4adaab235e61babef28456f15720e903` after exact-head mandatory workflows and Preview READY; exact production deployment READY verified.
 - PR #462: Validate application passed; Autonomous QA failed existing Client mobile stacking assertion. Reconcile non-overlapping smoke/test blobs onto #442 and sample both mobile layout rectangles atomically after media-query application; keep original geometry criteria and add diagnostics. Six isolated geometry cases and 100 response cases passed; full browser revalidation required, no proven application root cause. No live application changes.
 
+- **PR #462** merged at `a3b05b9b3f35a296e301daa1fb9e6fbb30c445fa` after exact-head Validate application and Autonomous QA succeeded (runs 46663938895 / 46663939043); exact-head Preview and exact-main production READY confirmed.
+- **PR #441** previous Validate application and Agency-specific Chromium checks passed; global Autonomous QA failed at mobile Client Operations Back to top setup (run 46663698975, line 610, scrollY >= 350 timeout). Reconcile the three unchanged Agency source/test/note blobs onto #462. Strengthen forward navigation assertion and reload the actual standalone Client Operations route before the separate scroll test, retaining every threshold/focus/activation assertion. Isolated JavaScript parse check passed. Hypothesized history restoration race, not a confirmed application root cause. Fresh mandatory hosted checks and exact-head Preview READY required. Local GitHub DNS still unavailable.
+
 ## Outstanding priority / safety boundaries
 
 - **#321** browser Back/Forward and deep-link restoration: CLOSED on November 23 after state-normalization and real Chromium Back/Forward coverage (#421/#423); preserve regression coverage and reopen on any reproduced recurrence.
