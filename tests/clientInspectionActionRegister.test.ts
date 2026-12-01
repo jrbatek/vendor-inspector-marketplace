@@ -38,7 +38,15 @@ test("fictional action register is accessible, links to matching detail and has 
 
 test("server-rendered seven-inspection smoke tolerates React attribute ordering",()=>{
  const smoke=readFileSync("scripts/smoke-local.mjs","utf8");
- assert.match(smoke,/body\.match\(\/<article/);
- assert.match(smoke,/class="/);
- assert.ok(smoke.includes("Active demo must render exactly seven inspection records"));
+ const start=smoke.indexOf("function assertDemoEntrySmoke(");
+ const end=smoke.indexOf("\nconst child = spawn",start);
+ assert.ok(start>=0 && end>start);
+ const verify=new Function(smoke.slice(start,end)+"\nreturn assertDemoEntrySmoke;")() as (route:string,html:string)=>void;
+ const back='<button tabindex="-1" aria-hidden="true" aria-label="Back to top"></button>';
+ const card='<article id="inspection-example" class="inspection"><button type="button">Open Inspection +</button></article>';
+ const valid=back+"Seven fictional inspections"+card.repeat(7);
+ for(const route of ["/demo/client","/demo/client-inspections"]){
+  assert.doesNotThrow(()=>verify(route,valid));
+  for(const bad of [valid.replace(card,""),valid.replace("Open Inspection +","Open"),valid+back,valid.replace('aria-hidden="true"','aria-hidden="false"'),valid+"Log in to view the client workspace",valid.replace("Seven fictional inspections","")]) assert.throws(()=>verify(route,bad));
+ }
 });

@@ -109,6 +109,9 @@ This file is the current release/priority index. Detailed implementation notes a
 - **PR #457** merged at `d0e608dec6081b5060910ba75efd6ca5d99cf1d1` after exact-head mandatory workflows and Preview READY; exact-main production READY confirmed.
 - **PR #454** previous exact-head mandatory workflows passed; non-overlapping changes reconciled onto #457 preserving all source/test blobs. Fresh exact-head validation required.
 
+- **PR #454** merged at `33fbdc70124d70d09fc60f8e6617617f37daaf7c` after both mandatory exact-head workflows succeeded and Preview READY; production verification separate.
+- PR #461: both workflows failed the legacy source-string assertion in clientInspectionActionRegister.test.ts (651/652 passed in Validate application). Replace the obsolete source assertion with executable positive/negative cases against the exact smoke helper for both Client routes; 14 isolated cases passed. Reconcile onto #454; full hosted validation and exact-head Preview required.
+
 ## Outstanding priority / safety boundaries
 
 - **#321** browser Back/Forward and deep-link restoration: CLOSED on November 23 after state-normalization and real Chromium Back/Forward coverage (#421/#423); preserve regression coverage and reopen on any reproduced recurrence.
