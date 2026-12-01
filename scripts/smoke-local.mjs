@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 
 const port = 3100;
 const base = `http://127.0.0.1:${port}`;
-const routes = ["/", "/project-coordinator", "/inspectors", "/client-dashboard", "/demo/client", "/demo/client-inspections", "/demo/inspector", "/demo/agency", "/demo/inspector-selection-outcomes", "/demo/inspector-documents", "/demo/inspector-work-history", "/demo/inspector-income", "/demo/email-requirements"];
+const routes = ["/", "/project-coordinator", "/inspectors", "/client-dashboard", "/demo/client", "/demo/client-inspections", "/demo/inspector", "/demo/agency", "/demo/inspector-selection-outcomes", "/demo/inspector-documents", "/demo/inspector-work-history", "/demo/inspector-income", "/demo/email-requirements", "/demo/client-agency-sourcing", "/demo/client-data", "/demo/agency-resources", "/demo/client-analytics", "/demo/client-operations"];
 
 function assertDemoEntrySmoke(route, body) {
   const html = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
@@ -18,6 +18,13 @@ function assertDemoEntrySmoke(route, body) {
     if (count !== 7 || opens !== 7 || html.includes("Log in to view the client workspace") || !html.includes("Seven fictional inspections")) {
       throw new Error(`${route}: expected seven fictional inspections and seven Open Inspection controls without the live login shell (found ${count}/${opens})`);
     }
+  }
+}
+
+// All listed demo routes are direct public pages, never login or live redirects.
+function assertPublicDemoResponse(route, status) {
+  if (route.startsWith("/demo/") && status !== 200) {
+    throw new Error(`${route}: expected public HTTP 200, got ${status}`);
   }
 }
 
@@ -54,6 +61,7 @@ try {
   await waitForServer();
   for (const route of routes) {
     const response = await fetch(base + route, { redirect: "manual" });
+    assertPublicDemoResponse(route, response.status);
     if (response.status >= 400) {
       throw new Error(`${route} returned HTTP ${response.status}`);
     }
