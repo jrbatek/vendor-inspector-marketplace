@@ -86,6 +86,9 @@ try{
    const pending=page.waitForEvent("download",{timeout:20000});
    await page.getByRole("button",{name:"Download synthetic income report PDF"}).click();
    const download=await pending;
+   const pdfStatus=page.getByRole("status",{name:"Fictional PDF download status"});
+   await pdfStatus.getByText("Fictional "+year+" PDF download requested. Check your browser downloads.",{exact:true}).waitFor();
+   assert(await pdfStatus.count()===1,"PDF request feedback must be local to one live status region");
    const fileName=download.suggestedFilename();
    assert(fileName==="inspectsource-synthetic-income-report-"+year+".pdf","Wrong downloaded filename: "+fileName);
    const bytes=fs.readFileSync(await download.path());
