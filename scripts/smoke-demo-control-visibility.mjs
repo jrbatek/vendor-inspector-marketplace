@@ -23,6 +23,13 @@ const routes = [
   "/demo/inspector-affiliations", "/demo/inspector-reports", "/demo/email-requirements",
   "/email-requirements?demo=1", "/email-requirements"
 ];
+function assertDemoAudienceNavigation(order, destinations, origin) {
+  const expectedOrder = ["nav-clients-menu", "nav-inspectors-menu", "nav-agencies-menu"];
+  if (order.length !== expectedOrder.length || order.some((item, index) => item !== expectedOrder[index]))
+    throw new Error("Global demo audience order must be Clients, Inspectors, Agencies: " + JSON.stringify(order));
+  if (destinations.length < 2 || destinations.some(item => item.origin !== origin || !item.path.startsWith("/demo/")))
+    throw new Error("Global demo audience menu must stay within same-origin synthetic routes: " + JSON.stringify(destinations));
+}
 async function ready() {
   for (let n = 0; n < 40; n++) {
     try { if ((await fetch(base + "/demo/client")).ok) return; } catch {}
@@ -70,14 +77,16 @@ try {
       // P0-A: real rendered *global* menu routes must remain inside synthetic
       // workspaces for each audience when entered from a public demo. The
       // persistent site-header Login control is intentionally outside these menus.
-      if (["/demo/client", "/demo/inspector", "/demo/agency"].includes(route)) {
+      if (["/demo/client", "/demo/inspector", "/demo/agency"].includes(route) || ["/demo/client-inspections", "/demo/inspector-work-history", "/demo/agency-resources"].includes(route)) {
         const primaryNav = page.locator('header nav[aria-label="Main navigation"]');
+        const audienceOrder = await primaryNav.locator("button[aria-controls]").evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-controls")));
         for (const audience of ["Clients", "Inspectors", "Agencies"]) {
           await primaryNav.getByRole("button", { name: new RegExp("^" + audience) }).click();
           const menu = page.locator("#nav-" + audience.toLowerCase() + "-menu");
           await menu.waitFor({ state: "visible", timeout: 5000 });
           const destinations = await menu.locator("a[href]").evaluateAll(nodes =>
-            nodes.map(node => ({ label: (node.textContent || "").trim(), path: new URL(node.href).pathname })));
+            nodes.map(node => ({ label: (node.textContent || "").trim(), path: new URL(node.href).pathname, origin: new URL(node.href).origin })));
+          assertDemoAudienceNavigation(audienceOrder, destinations, new URL(base).origin);
           if (destinations.length < 2 || destinations.some(item => !item.path.startsWith("/demo/"))) {
             throw new Error(width + "px " + route + " " + audience +
               " menu escaped the synthetic experience: " + JSON.stringify(destinations));

@@ -38,3 +38,22 @@ test("browser audit rejects public demo-to-live workspace exits and login placeh
   assert.ok(script.includes("rendered an authenticated workspace placeholder"));
   assert.ok(script.includes("Log in to view the client workspace"));
 });
+
+test("global demo menu audit enforces actual audience order and same-origin synthetic destinations", () => {
+  const start = script.indexOf("function assertDemoAudienceNavigation(");
+  const end = script.indexOf("\nasync function ready()", start);
+  assert.ok(start >= 0 && end > start);
+  const verify = new Function(script.slice(start, end) + "\nreturn assertDemoAudienceNavigation;")() as
+    (order: string[], destinations: {origin: string; path: string}[], origin: string) => void;
+  const origin = "https://demo.example";
+  const order = ["nav-clients-menu", "nav-inspectors-menu", "nav-agencies-menu"];
+  const good = [{origin, path:"/demo/client"}, {origin, path:"/demo/client-data"}];
+  assert.doesNotThrow(() => verify(order, good, origin));
+  for (const badOrder of [[order[1],order[0],order[2]], order.slice(0,2), [...order,order[2]]])
+    assert.throws(() => verify(badOrder, good, origin), /audience order/);
+  for (const bad of [{origin:"https://elsewhere.example",path:"/demo/client"}, {origin,path:"/login"}, {origin,path:"/client-dashboard"}, {origin,path:"/demonstration"}])
+    assert.throws(() => verify(order, [good[0],bad], origin), /same-origin synthetic/);
+  assert.throws(() => verify(order, good.slice(0,1), origin), /same-origin synthetic/);
+  assert.ok(script.includes("assertDemoAudienceNavigation(audienceOrder, destinations, new URL(base).origin)"));
+  assert.ok(script.includes('"/demo/client-inspections", "/demo/inspector-work-history", "/demo/agency-resources"].includes(route)'));
+});

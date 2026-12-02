@@ -2,6 +2,11 @@
 
 This file is the current release/priority index. Detailed implementation notes are recorded in the dated `DEVELOPMENT_LOG_YYYY-MM-DD_*.md` files. Preserve earlier logs.
 
+## December 2, 2026 — global demo routing validation
+
+- PR #463 merged at `cc7dfdf70d0bf37870d1be987fd0f9d0540a02f4` after exact-head Validate application and Autonomous QA passed (46856942523 / 46856942519), and exact-head Preview READY (99jR8FW1EM6Q8JHNfXFc5fqAPdVY). Production deployment verification pending at time of reconciliation.
+- PR #464: previous Validate application failed one legacy exact-source assertion (654 passed, 1 failed; run 46857259282). Preserve the three-root predicate verbatim and OR the three nested routes; actual coverage unchanged. Reconcile onto #463 with no overlap in script or tests. 32 isolated compatibility, route inclusion, destination and wiring assertions passed; JavaScript parse passed. Full hosted validation and exact-head Preview READY remain required. Test-only; no live auth or data changes.
+
 ## November 23, 2026 — demo-only P0 regression work
 
 - **PR #421 — Client Inspection history normalization** merged into `main` at `a28c6a0f0077f11b9063edb525b7074272513a46`. Absent/malformed legacy browser snapshots now normalize to seven fictional records, while valid synthetic filters remain restorable. Exact-head Validate application, Autonomous QA and Vercel Preview passed. Exact-main production Vercel READY and [smoke run 45153662414](https://github.com/jrbatek/vendor-inspector-marketplace/actions/runs/45153662414) passed. See `DEVELOPMENT_LOG_2026-11-23_CLIENT_HISTORY_STATE.md`.
