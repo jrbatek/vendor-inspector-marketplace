@@ -13,6 +13,9 @@ let output = "", browser, failed = false;
 server?.stdout.on("data", x => output += String(x));
 server?.stderr.on("data", x => output += String(x));
 const assert = (ok, message) => { if (!ok) throw new Error(message); };
+function isLegacyReportsDestination(url, origin) {
+  return url.origin === origin && url.pathname === "/demo/inspector" && url.search === "" && url.hash === "#work";
+}
 async function ready() {
   for (let i = 0; i < 35; i++) {
     try { if ((await fetch(base + "/demo/inspector")).ok) return; } catch {}
@@ -985,10 +988,12 @@ try {
   // Older demo reports bookmarks must land inside embedded Work History,
   // preserving the single scrolling InspectorHub with its green sidebar.
   await page.goto(base + "/demo/inspector-reports", { waitUntil: "domcontentloaded" });
-  await page.waitForURL(url => url.pathname === "/demo/inspector" && url.hash === "#work", { timeout: 15000 });
+  await page.waitForURL(url => isLegacyReportsDestination(url, new URL(base).origin), { timeout: 15000 });
   await page.getByRole("region", { name: "Work History", exact: true }).waitFor({ timeout: 15000 });
   assert(await page.getByRole("navigation", { name: "Inspector Workspace navigation" }).count() === 1,
     "Legacy Reports redirect lost persistent InspectorHub navigation");
+  await page.waitForFunction(() => document.querySelector('nav[aria-label="Inspector Workspace navigation"] [aria-current="page"]')?.textContent === "Work History");
+  assert(await page.getByText("Inspector Demo · Synthetic data").count() === 1, "Legacy Reports redirect lost synthetic demo disclosure");
   assert(await page.getByText(/Log in to view the inspector workspace/i).count() === 0,
     "Legacy Reports redirect landed in authenticated InspectorHub");
   // Standalone peer insights must return to the matching embedded dashboard.

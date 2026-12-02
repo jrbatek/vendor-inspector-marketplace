@@ -66,3 +66,32 @@ test("public demo route smoke rejects redirects and other non-200 responses",()=
  assert.doesNotThrow(()=>verify("/client-dashboard",307));
  assert.match(smoke,/assertPublicDemoResponse\(route, response\.status\)/);
 });
+
+test("additional canonical demo routes reject live workspace shells and unexpected redirects",()=>{
+ const smoke=readFileSync("scripts/smoke-local.mjs","utf8");
+ const start=smoke.indexOf("function assertDemoEntrySmoke(");
+ const end=smoke.indexOf("\nconst child = spawn",start);
+ const [verify,verifyStatus]=new Function(smoke.slice(start,end)+"\nreturn [assertDemoEntrySmoke,assertPublicDemoResponse];")() as [(route:string,html:string)=>void,(route:string,status:number)=>void];
+ const valid='<button tabindex="-1" aria-hidden="true" aria-label="Back to top"></button>';
+ for(const route of ["/demo/agency-opportunities","/demo/agency-affiliations","/demo/agency-commercials","/demo/inspector-affiliations"]){
+  assert.ok(smoke.includes(JSON.stringify(route)));
+  assert.doesNotThrow(()=>verify(route,valid));
+  assert.doesNotThrow(()=>verifyStatus(route,200));
+  for(const audience of ["client","inspector","agency"]) assert.throws(()=>verify(route,valid+"Log in to view the "+audience+" workspace"));
+  for(const status of [204,301,302,303,307,308,401,403,404,500]) assert.throws(()=>verifyStatus(route,status));
+  assert.throws(()=>verify(route,valid+valid));
+ }
+});
+
+test("retired Inspector Reports bookmark must resolve in Chromium to same-origin synthetic Work History",()=>{
+ const browser=readFileSync("scripts/smoke-inspector-demo.mjs","utf8");
+ const start=browser.indexOf("function isLegacyReportsDestination(");
+ const end=browser.indexOf("\nasync function ready()",start);
+ assert.ok(start>=0 && end>start);
+ const verify=new Function(browser.slice(start,end)+"\nreturn isLegacyReportsDestination;")() as (url:URL,origin:string)=>boolean;
+ const origin="http://127.0.0.1:3104";
+ assert.equal(verify(new URL("/demo/inspector#work",origin),origin),true);
+ for(const target of ["/login","/inspectorhub","/demo/inspector","/demo/inspector#profile","/demo/inspector?live=1#work","https://example.com/demo/inspector#work"]) assert.equal(verify(new URL(target,origin),origin),false);
+ assert.ok(browser.includes("await page.waitForURL(url => isLegacyReportsDestination(url, new URL(base).origin)"));
+ assert.ok(browser.includes("Legacy Reports redirect lost synthetic demo disclosure"));
+});
