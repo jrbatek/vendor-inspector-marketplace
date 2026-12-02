@@ -37,6 +37,17 @@ const groups = [
   ]},
 ];
 
+function restoreAudienceMenuFocus(nav: HTMLElement | null) {
+  const trigger = nav?.querySelector<HTMLButtonElement>('button[aria-expanded="true"][aria-controls]');
+  const menuId = trigger?.getAttribute("aria-controls");
+  const menu = menuId ? document.getElementById(menuId) : null;
+  // Escape should return keyboard focus only when closing a menu containing it.
+  // Never pull focus away from an unrelated workspace control.
+  if (trigger && menu && nav?.contains(menu) && menu.contains(document.activeElement)) {
+    trigger.focus({ preventScroll: true });
+  }
+}
+
 export default function Nav() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [userEmail, setUserEmail] = useState<string | null>(null);
@@ -60,7 +71,10 @@ export default function Nav() {
       if (navRef.current && !navRef.current.contains(event.target as Node)) setOpenMenu(null);
     }
     function handleEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpenMenu(null);
+      if (event.key === "Escape") {
+        restoreAudienceMenuFocus(navRef.current);
+        setOpenMenu(null);
+      }
     }
     document.addEventListener("mousedown", handleOutsideClick);
     document.addEventListener("keydown", handleEscape);

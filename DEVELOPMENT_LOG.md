@@ -2,6 +2,11 @@
 
 This file is the current release/priority index. Detailed implementation notes are recorded in the dated `DEVELOPMENT_LOG_YYYY-MM-DD_*.md` files. Preserve earlier logs.
 
+## December 2, 2026 — global menu keyboard and contrast follow-on
+
+- PR #464 merged at `adb32750819bae86d945c19f3a29bf5683306ac3` after exact-head Validate application (46898553179), Autonomous QA (46898553033) and Vercel Preview READY (6v2rSCHE5v9zq3K73P3HEUEUWAyr). Exact production readiness/smoke checked separately.
+- P0-B: open audience dropdown links were missed by the existing global contrast scan because it closed menus first. Audit actual menu links at rest, hover and keyboard focus (4.5:1 text contrast), including effective ancestor opacity, across six public demo paths and desktop/mobile widths. Escape restores focus to the opening button only when focus was inside its menu; no focus theft from other controls. Shared presentation/event handler only; no auth, database or matching changes. 17 isolated assertions/parse checks passed; local full checkout blocked by GitHub DNS; mandatory full hosted checks and Preview READY before merge.
+
 ## December 2, 2026 — global demo routing validation
 
 - PR #463 merged at `cc7dfdf70d0bf37870d1be987fd0f9d0540a02f4` after exact-head Validate application and Autonomous QA passed (46856942523 / 46856942519), and exact-head Preview READY (99jR8FW1EM6Q8JHNfXFc5fqAPdVY). Production deployment verification pending at time of reconciliation.
