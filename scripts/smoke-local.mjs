@@ -2,11 +2,14 @@ import { spawn } from "node:child_process";
 
 const port = 3100;
 const base = `http://127.0.0.1:${port}`;
-const routes = ["/", "/project-coordinator", "/inspectors", "/client-dashboard", "/demo/client", "/demo/client-inspections", "/demo/inspector", "/demo/agency", "/demo/inspector-selection-outcomes", "/demo/inspector-documents", "/demo/inspector-work-history", "/demo/inspector-income", "/demo/email-requirements", "/demo/client-agency-sourcing", "/demo/client-data", "/demo/agency-resources", "/demo/client-analytics", "/demo/client-operations"];
+const routes = ["/", "/project-coordinator", "/inspectors", "/client-dashboard", "/demo/client", "/demo/client-inspections", "/demo/inspector", "/demo/agency", "/demo/inspector-selection-outcomes", "/demo/inspector-documents", "/demo/inspector-work-history", "/demo/inspector-income", "/demo/email-requirements", "/demo/client-agency-sourcing", "/demo/client-data", "/demo/agency-resources", "/demo/client-analytics", "/demo/client-operations", "/demo/agency-opportunities", "/demo/agency-affiliations", "/demo/agency-commercials", "/demo/inspector-affiliations"];
 
 function assertDemoEntrySmoke(route, body) {
   const html = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   if (route.startsWith("/demo/")) {
+    if (/Log in to view the (client|inspector|agency) workspace/i.test(html)) {
+      throw new Error(`${route}: unexpected authenticated workspace placeholder`);
+    }
     const buttons = html.match(/<button\b[^>]*\baria-label="Back to top"[^>]*>/g) || [];
     if (buttons.length !== 1 || !buttons[0].includes('aria-hidden="true"') || !/tabindex="-1"/i.test(buttons[0])) {
       throw new Error(`${route}: expected one initially hidden, untabbable Back to top control`);
@@ -89,6 +92,8 @@ try {
     }
     console.log(`Smoke OK: ${route} (${response.status})`);
   }
+  // The retired Reports bookmark uses a framework redirect; its final destination
+  // is verified in real Chromium by smoke-inspector-demo.mjs, not as a fixed HTTP status.
   const pdf = await fetch(base + "/api/demo/report?id=SAMPLE-ACT-1&download=1");
   const bytes = new Uint8Array(await pdf.arrayBuffer());
   if (!pdf.ok || !pdf.headers.get("content-type")?.includes("application/pdf") || new TextDecoder().decode(bytes.slice(0, 5)) !== "%PDF-") {
