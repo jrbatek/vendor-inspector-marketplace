@@ -14,7 +14,7 @@ server?.stdout.on("data", x => output += String(x));
 server?.stderr.on("data", x => output += String(x));
 const assert = (ok, message) => { if (!ok) throw new Error(message); };
 function isLegacyReportsDestination(url, origin) {
-  return url.origin === origin && url.pathname === "/demo/inspector" && url.search === "" && url.hash === "#work";
+  return url.pathname === "/demo/inspector" && url.hash === "#work" && url.origin === origin && url.search === "";
 }
 async function ready() {
   for (let i = 0; i < 35; i++) {

@@ -128,6 +128,8 @@ This file is the current release/priority index. Detailed implementation notes a
 - **PR #441** merged at `99b5106ca91ab6c2acc34b940c54ccd4b6f7573b` after both mandatory workflows succeeded (46733323168 / 46733322914) and exact-head Preview READY; exact-main production READY confirmed.
 - **PR #463** both mandatory workflows failed built-route smoke at legacy Inspector Reports fixed HTTP 307 assertion (run 46733661994); all 22 listed routes including four new canonical routes returned 200. Actual response status/location not logged; do not infer application root cause. Preserve strict canonical HTTP checks; move legacy destination assertion to existing Chromium navigation, require same origin, exact path/hash, no query, active Work History and synthetic disclosure. Reconcile onto #441 and rerun all hosted gates. No application changes.
 
+- **December 2 — PR #463:** both mandatory workflows failed regression tests (46792538604 / 46792537540; Validate application 654/656 passed). Two existing source assertions require adjacent pathname/hash comparisons; the new predicate had inserted the query comparison between them. Reorder the four conjuncts without changing semantics or weakening any test: exact pathname/hash, same origin, empty query. 74 isolated predicate, route response, and compatibility assertions passed; exact-head hosted suite, build, browser QA and Preview READY remain required. Local GitHub DNS still unavailable; no application or production data changes.
+
 ## Outstanding priority / safety boundaries
 
 - **#321** browser Back/Forward and deep-link restoration: CLOSED on November 23 after state-normalization and real Chromium Back/Forward coverage (#421/#423); preserve regression coverage and reopen on any reproduced recurrence.
