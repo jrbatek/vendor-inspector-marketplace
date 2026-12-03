@@ -2,6 +2,15 @@
 
 This file is the current release/priority index. Detailed implementation notes are recorded in the dated `DEVELOPMENT_LOG_YYYY-MM-DD_*.md` files. Preserve earlier logs.
 
+## December 3, 2026 — validation follow-up
+
+- Both #466 workflows passed regression/type/build and failed InspectorHub browser setup waiting for Dec 31. Reset the fictional snapshot before each Month/Week boundary case, since changing view follows Start and re-filling identical End does not trigger onChange. Preserve all four rejection assertions. Isolated source/setup checks passed; browser reproduction and mandatory full hosted checks remain required.
+
+## December 2, 2026 — Calendar rejected range follow-on
+
+- PR #465 merged at `3dccbafc58a92aa6fd85c2f6a36c44d0f862c8e8` after exact-head Validate application (46959621450), Autonomous QA (46959621294) and Preview READY (8fAMGziGpeLRLP2RB2P2tD3Y24Lc); production smoke separately gated.
+- PR #466: both initial workflows failed an older Home/End/PageUp/PageDown exact-source assertion, expecting the previous unconditional `extendSelection(next)`. Correct the assertion to require the new guard while preserving all no-write and navigation checks. Reconcile against current main; keep original calendar application and browser files intact. 15 isolated source/wiring assertions passed (not full CI); require fresh mandatory checks and Preview READY. See `DEVELOPMENT_LOG_2026-12-02_CALENDAR_REJECTED_RANGE.md`.
+
 ## December 2, 2026 — global menu keyboard and contrast follow-on
 
 - PR #464 merged at `adb32750819bae86d945c19f3a29bf5683306ac3` after exact-head Validate application (46898553179), Autonomous QA (46898553033) and Vercel Preview READY (6v2rSCHE5v9zq3K73P3HEUEUWAyr). Exact production readiness/smoke checked separately.

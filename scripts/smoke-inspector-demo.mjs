@@ -649,6 +649,31 @@ try {
     "Shift-arrow calendar range did not include dates across month boundary");
   assert(await calendar.getByRole("button",{name:"Choose 2026-11-30 for availability"}).evaluate(el=>document.activeElement===el),
     "Shift-arrow keyboard focus did not follow date across month boundary");
+  // October 31–December 31 is exactly 62 inclusive days. Rejecting January 1
+  // must preserve the selection, keyboard focus and visible grid in both views.
+  for (const gridView of ["Month", "Week"]) {
+    // Reset each case: changing view follows Start, and filling an unchanged End
+    // value does not fire React onChange to reveal December again.
+    await calendar.getByRole("button",{name:"Return to fictional demo snapshot, November 9 2026"}).click();
+    await tabs.getByRole("button",{name:gridView}).click();
+    await calendar.getByLabel("Start date").fill("2026-10-31");
+    await calendar.getByLabel("End date").fill("2026-12-31");
+    const boundary=calendar.getByRole("button",{name:"Choose 2026-12-31 for availability"});
+    await boundary.focus();
+    const before=await boundary.locator("xpath=..").innerText();
+    await boundary.press("Shift+ArrowRight");
+    await calendar.getByRole("alert").filter({hasText:/existing selection was preserved/}).waitFor();
+    assert(await calendar.getByLabel("Start date").inputValue()==="2026-10-31" &&
+      await calendar.getByLabel("End date").inputValue()==="2026-12-31",
+      "Rejected 63-day Shift range changed the selected dates in "+gridView);
+    assert(await boundary.evaluate(el=>document.activeElement===el) &&
+      await calendar.locator(".calendarHeader h2").first().innerText()==="December 2026",
+      "Rejected 63-day Shift range moved calendar focus or month in "+gridView);
+    if(gridView==="Week") assert(await calendar.getByLabel("Week containing").inputValue()==="2026-12-31",
+      "Rejected 63-day Shift range changed the visible week");
+    assert(await boundary.locator("xpath=..").innerText()===before,
+      "Rejected 63-day Shift range changed synthetic availability");
+  }
   await calendar.getByRole("button",{name:"Return to fictional demo snapshot, November 9 2026"}).click();
   await tabs.getByRole("button",{name:"Week"}).click();
   const nov9=calendar.getByRole("button",{name:"Choose 2026-11-09 for availability"});
