@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import InspectorDemoAssignment, { getInspectorDemoAssignmentDue } from "@/components/InspectorDemoAssignment";
+import InspectorDemoAssignment, { getInspectorDemoAssignmentCards, getInspectorDemoAssignmentDue } from "@/components/InspectorDemoAssignment";
 import InspectorAvailabilityCalendar from "@/components/InspectorAvailabilityCalendar";
 import InspectorWorkHistoryDemo from "../inspector-work-history/page";
 import InspectorIncomeDemo from "../inspector-income/page";
@@ -86,7 +86,7 @@ export default function InspectorDemo(){
    </section>
    <section id="opportunities" className="demoSection" aria-label="Opportunities"><section className="panel"><p className="eyebrow">Opportunities</p><h2>Matched inspection work</h2>{OPPS.map(o=><article className="row" key={o.id}><div><strong>{o.title}</strong><small>{o.id} · {o.project}</small></div><span>{o.location}</span><span>{o.dates}<small>Offered rate: {o.rate}</small></span><button onClick={e=>{opportunityTrigger.current=e.currentTarget;setNotice("");setNoticeSection(null);setOpp(o)}}>Preview Opportunity</button></article>)}</section>{notice&&noticeSection==="opportunities"&&<div className="notice" role="status">{notice}</div>}</section>
    <section id="assignments" className="demoSection" aria-label="Active Assignments">{assignment&&<InspectorDemoAssignment key={assignment} project={assignment} inspector={p.name} onClose={()=>{returnAssignmentFocus.current=assignment;setAssignment(null);}}/>}
-   {!assignment&&<section className="panel"><p className="eyebrow">Active assignments</p><h2>Work in progress</h2><div className="cards">{[["LNG Compressor Package","FAT evidence review","Verify outstanding calibration evidence and FAT report"],["Gulf Horizon Refinery Upgrade","NCR follow-up","Verify corrected heat-number traceability and report"],["Orion Deepwater Platform","Travel pending","Confirm itinerary"]].map(a=><article key={a[0]}><strong>{a[0]}</strong><span>{a[1]}</span><p><b>Next:</b> {a[2]}</p><p className="dueDate"><b>Due:</b> {getInspectorDemoAssignmentDue(a[0])}</p><button type="button" ref={node=>{assignmentButtons.current[a[0]]=node;}} onClick={()=>setAssignment(a[0])}>Open assignment</button></article>)}</div></section>}</section>
+   {!assignment&&<section className="panel"><p className="eyebrow">Active assignments</p><h2>Work in progress</h2><div className="cards">{getInspectorDemoAssignmentCards().map(a=><article key={a[0]}><strong>{a[0]}</strong><span>{a[1]}</span><p><b>Next:</b> {a[2]}</p><p className="dueDate"><b>Due:</b> {getInspectorDemoAssignmentDue(a[0])}</p><button type="button" ref={node=>{assignmentButtons.current[a[0]]=node;}} onClick={()=>setAssignment(a[0])}>Open assignment</button></article>)}</div></section>}</section>
    {/* Keep browser-local Block Dates and selected view while visiting other InspectorHub sections. */}
     <section id="calendar" className="panel calendarPane demoSection" aria-label="Availability & Calendar"><InspectorAvailabilityCalendar onOpenAssignment={project => {setNotice("");setNoticeSection(null);setAssignment(project);setSection("assignments");window.history.pushState(null,"","#assignments");jumpTo("assignments");}}/></section>
    <section id="insights" className="demoSection" aria-label="Selection Insights & Feedback"><InspectorSelectionOutcomesDemo/></section>
