@@ -2,6 +2,16 @@
 
 This file is the current release/priority index. Detailed implementation notes are recorded in the dated `DEVELOPMENT_LOG_YYYY-MM-DD_*.md` files. Preserve earlier logs.
 
+- December 3: PR #466 merged at `e217795c26fff698cc85ae95d647d4a077c07e21` after exact-head Validate application (47081848229), Autonomous QA (47081848201) and Vercel Preview READY (B53GgambXArYnUR8478A8gnWo9tL). Production readiness/smoke checked separately. PR #467 reconciled against this main; preserve unchanged application/test blobs; fresh checks required.
+
+## December 3, 2026 — validation follow-up
+
+- Both #467 workflows failed one legacy assertion (659/660 tests) requiring an obsolete hardcoded shortened action. Replace it with runtime card-fixture stage/action assertions and exact Hub wiring; retain all due-date, calendar-event and no-write guards. Isolated source/fixture checks passed; full hosted validation required.
+
+## December 2, 2026 — active assignment card/detail parity
+
+- Priority 2: the InspectorHub cards duplicated project names, stages and shortened next actions independently of their detail fixture. Use the existing fictional `DETAILS` source for all three cards, their exact stage and full next action; retain the shared due-date function and Open assignment focus/navigation. No live data or external integration. 20 isolated assertions on the exact new fixture functions and wiring passed; mandatory hosted checks and Preview READY before merge. Independent of #466 application and test files (shared release index only).
+
 ## December 3, 2026 — validation follow-up
 
 - Both #466 workflows passed regression/type/build and failed InspectorHub browser setup waiting for Dec 31. Reset the fictional snapshot before each Month/Week boundary case, since changing view follows Start and re-filling identical End does not trigger onChange. Preserve all four rejection assertions. Isolated source/setup checks passed; browser reproduction and mandatory full hosted checks remain required.

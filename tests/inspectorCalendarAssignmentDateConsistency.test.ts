@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
+import {getInspectorDemoAssignmentCards} from "../components/InspectorDemoAssignment";
 
 const calendar=fs.readFileSync("components/InspectorAvailabilityCalendar.tsx","utf8");
 const details=fs.readFileSync("components/InspectorDemoAssignment.tsx","utf8");
@@ -25,7 +26,14 @@ test("Inspector Demo calendar assigned date blocks agree with synthetic assignme
 });
 
 test("open assignments are at consistent November stages without stale due dates",()=>{
- assert.match(hub,/\["LNG Compressor Package","FAT evidence review","Verify outstanding calibration evidence and FAT report"\]/);
+ const cards=getInspectorDemoAssignmentCards();
+ assert.deepEqual(cards.map(([project,stage])=>[project,stage]),[
+  ["LNG Compressor Package","FAT evidence review"],
+  ["Gulf Horizon Refinery Upgrade","NCR follow-up"],
+  ["Orion Deepwater Platform","Travel pending"],
+ ]);
+ assert.match(cards[0][2],/calibration certificates.*FAT witness report/);
+ assert.match(hub,/getInspectorDemoAssignmentCards\(\)\.map\(a=>/);
  assert.match(details,/due: "November 10, 2026 · 12:00 CST"/);
  assert.match(details,/due: "November 13, 2026 · 17:00 CST"/);
  assert.match(details,/due: "November 18, 2026 · 09:00 KST"/);
