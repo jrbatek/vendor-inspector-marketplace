@@ -30,6 +30,39 @@ function assertDemoAudienceNavigation(order, destinations, origin) {
   if (destinations.length < 2 || destinations.some(item => item.origin !== origin || !item.path.startsWith("/demo/")))
     throw new Error("Global demo audience menu must stay within same-origin synthetic routes: " + JSON.stringify(destinations));
 }
+function readAudienceMenuAppearance(nodes) {
+  const rgb = value => {
+    const m = value.match(/[\d.]+/g);
+    return m && m.length >= 3 ? [+m[0], +m[1], +m[2], m.length > 3 ? +m[3] : 1] : null;
+  };
+  const luminance = color => color.slice(0, 3).map(value => {
+    const n = value / 255;
+    return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4;
+  }).reduce((sum, n, i) => sum + n * [0.2126, 0.7152, 0.0722][i], 0);
+  return nodes.map(node => {
+    const style = getComputedStyle(node), rect = node.getBoundingClientRect();
+    let opacity = 1, background = null;
+    for (let current = node; current; current = current.parentElement) {
+      const currentStyle = getComputedStyle(current);
+      opacity *= Number(currentStyle.opacity);
+      const color = rgb(currentStyle.backgroundColor);
+      if (!background && color && color[3] >= 0.99) background = color;
+    }
+    const foreground = rgb(style.color);
+    const contrast = foreground && background && foreground[3] >= 0.99
+      ? (Math.max(luminance(foreground), luminance(background)) + 0.05) /
+        (Math.min(luminance(foreground), luminance(background)) + 0.05) : 0;
+    return { name: (node.textContent || "").trim(), contrast, opacity,
+      visible: rect.width >= 5 && rect.height >= 5 && style.visibility === "visible" && style.display !== "none" };
+  });
+}
+function assertAudienceMenuAppearance(links, context) {
+  if (!links.length || links.some(link => !link.name || !link.visible ||
+      !Number.isFinite(link.contrast) || link.contrast < 4.5 ||
+      !Number.isFinite(link.opacity) || link.opacity < 0.99)) {
+    throw new Error(context + " global menu link unreadable: " + JSON.stringify(links));
+  }
+}
 async function ready() {
   for (let n = 0; n < 40; n++) {
     try { if ((await fetch(base + "/demo/client")).ok) return; } catch {}
@@ -81,7 +114,8 @@ try {
         const primaryNav = page.locator('header nav[aria-label="Main navigation"]');
         const audienceOrder = await primaryNav.locator("button[aria-controls]").evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-controls")));
         for (const audience of ["Clients", "Inspectors", "Agencies"]) {
-          await primaryNav.getByRole("button", { name: new RegExp("^" + audience) }).click();
+          const trigger = primaryNav.getByRole("button", { name: new RegExp("^" + audience) });
+          await trigger.click();
           const menu = page.locator("#nav-" + audience.toLowerCase() + "-menu");
           await menu.waitFor({ state: "visible", timeout: 5000 });
           const destinations = await menu.locator("a[href]").evaluateAll(nodes =>
@@ -91,8 +125,22 @@ try {
             throw new Error(width + "px " + route + " " + audience +
               " menu escaped the synthetic experience: " + JSON.stringify(destinations));
           }
+          const menuLinks = menu.locator("a[href]");
+          const context = width + "px " + route + " " + audience;
+          assertAudienceMenuAppearance(await menuLinks.evaluateAll(readAudienceMenuAppearance), context + " default");
+          const firstLink = menuLinks.first();
+          await firstLink.hover();
+          assertAudienceMenuAppearance(await menuLinks.evaluateAll(readAudienceMenuAppearance), context + " hover");
+          await trigger.focus();
+          await page.keyboard.press("Tab");
+          if (!(await firstLink.evaluate(node => document.activeElement === node)))
+            throw new Error(context + " keyboard Tab did not enter the open audience menu");
+          assertAudienceMenuAppearance(await menuLinks.evaluateAll(readAudienceMenuAppearance), context + " keyboard focus");
           await page.keyboard.press("Escape");
           await menu.waitFor({ state: "hidden", timeout: 5000 });
+          if (!(await trigger.evaluate(node => document.activeElement === node)) ||
+              await trigger.getAttribute("aria-expanded") !== "false")
+            throw new Error(context + " Escape did not restore the audience menu trigger focus");
         }
       }
       const result = await page.evaluate(() => {
