@@ -10,7 +10,7 @@ test("Home/End and PageUp/PageDown navigate Month/Week without writing synthetic
   assert.match(source,/Math\.min\(day,lastDay\)/);
   for(const name of ["Home","End","PageUp","PageDown"]) assert.ok(source.includes('"'+name+'"'),name);
   const handler=source.slice(source.indexOf("const onDateArrow="),source.indexOf("const rangeDates"));
-  assert.match(handler,/if\(event\.shiftKey\)\{\s*selectionAnchor\.current=demoCalendarSelectionAnchor\(selectionAnchor\.current,date\);\s*extendSelection\(next\);\s*\}/);
+  assert.match(handler,/if\(event\.shiftKey\)\{\s*selectionAnchor\.current=demoCalendarSelectionAnchor\(selectionAnchor\.current,date\);[\s\S]*?if\(!extendSelection\(next\)\)return;\s*\}/);
   assert.match(handler,/focusCalendarDate\(next,event\.currentTarget\)/);
   assert.doesNotMatch(handler,/setEvents|supabase|fetch\(|localStorage/);
   assert.match(source,/Hold Shift with a navigation key to extend the selection/);

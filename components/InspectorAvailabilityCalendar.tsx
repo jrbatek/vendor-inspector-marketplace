@@ -171,6 +171,7 @@ export default function InspectorAvailabilityCalendar({ onOpenAssignment }: { on
     setStart(first);
     setEnd(last);
     setNotice("");
+    return true;
   };
   // Calendar keyboard controls follow familiar date-grid behavior: arrows move by a
   // day/week, Home/End jump to Sunday/Saturday, and PageUp/Down jump a month.
@@ -188,7 +189,8 @@ export default function InspectorAvailabilityCalendar({ onOpenAssignment }: { on
       shiftCalendarMonth(date,event.key==="PageUp"?-1:1);
     if(event.shiftKey){
       selectionAnchor.current=demoCalendarSelectionAnchor(selectionAnchor.current,date);
-      extendSelection(next);
+      // A rejected range must not move focus or browse to an unselected month/week.
+      if(!extendSelection(next))return;
     }
     else {selectionAnchor.current=next;setStart(next);setEnd(next);setNotice("");}
     focusCalendarDate(next,event.currentTarget);
