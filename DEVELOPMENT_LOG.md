@@ -2,6 +2,17 @@
 
 This file is the current release/priority index. Detailed implementation notes are recorded in the dated `DEVELOPMENT_LOG_YYYY-MM-DD_*.md` files. Preserve earlier logs.
 
+- December 3: #467 merged at `6889fa447580ce63d1aa3415040281af79671c99` after exact-head Validate application (47082983896), Autonomous QA (47082984051) and Vercel Preview READY. #468 previous head passed both hosted workflows (47083071094, 47083071172); reconcile unchanged app/test blobs against new main and require fresh checks. Production status verified separately.
+
+- December 3: PR #466 merged at `e217795c26fff698cc85ae95d647d4a077c07e21` after exact-head Validate application (47081848229), Autonomous QA (47081848201) and Vercel Preview READY. Production readiness/smoke checked separately. PR #468 reconciled; unchanged application/test blobs; fresh checks required.
+
+- December 3 validation follow-up: Both initial workflows failed ES5 TypeScript compatibility of iterator spread in the new test (TS2802). Replace with Array.from; isolated exact iterator expressions compile with tsc --noEmit --strict --target es5 --lib dom,dom.iterable,esnext. Application code unchanged; require fresh mandatory hosted checks and Preview READY.
+
+## December 3, 2026 — selection insights actionable evidence
+
+- Priority 3: announce selected geography, expertise and inspection type in the existing comparison live region, including when equal counts or suppressed results would otherwise be ambiguous. Add four accessible review links to existing synthetic InspectorHub sections (qualifications, calendar, work history and opportunities). Keep ratings first, all minimum-cohort suppression and fictional-only privacy disclosures. 15 isolated source/wiring assertions passed; full hosted Validate application, Autonomous QA and exact-head Vercel Preview READY still required. Independent of #466/#467 application and test files; reconcile this index after earlier merges.
+
+
 - December 3: PR #466 merged at `e217795c26fff698cc85ae95d647d4a077c07e21` after exact-head Validate application (47081848229), Autonomous QA (47081848201) and Vercel Preview READY (B53GgambXArYnUR8478A8gnWo9tL). Production readiness/smoke checked separately. PR #467 reconciled against this main; preserve unchanged application/test blobs; fresh checks required.
 
 ## December 3, 2026 — validation follow-up
