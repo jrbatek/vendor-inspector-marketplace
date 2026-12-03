@@ -652,6 +652,9 @@ try {
   // October 31–December 31 is exactly 62 inclusive days. Rejecting January 1
   // must preserve the selection, keyboard focus and visible grid in both views.
   for (const gridView of ["Month", "Week"]) {
+    // Reset each case: changing view follows Start, and filling an unchanged End
+    // value does not fire React onChange to reveal December again.
+    await calendar.getByRole("button",{name:"Return to fictional demo snapshot, November 9 2026"}).click();
     await tabs.getByRole("button",{name:gridView}).click();
     await calendar.getByLabel("Start date").fill("2026-10-31");
     await calendar.getByLabel("End date").fill("2026-12-31");

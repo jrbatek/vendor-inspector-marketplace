@@ -2,6 +2,10 @@
 
 This file is the current release/priority index. Detailed implementation notes are recorded in the dated `DEVELOPMENT_LOG_YYYY-MM-DD_*.md` files. Preserve earlier logs.
 
+## December 3, 2026 — validation follow-up
+
+- Both #466 workflows passed regression/type/build and failed InspectorHub browser setup waiting for Dec 31. Reset the fictional snapshot before each Month/Week boundary case, since changing view follows Start and re-filling identical End does not trigger onChange. Preserve all four rejection assertions. Isolated source/setup checks passed; browser reproduction and mandatory full hosted checks remain required.
+
 ## December 2, 2026 — Calendar rejected range follow-on
 
 - PR #465 merged at `3dccbafc58a92aa6fd85c2f6a36c44d0f862c8e8` after exact-head Validate application (46959621450), Autonomous QA (46959621294) and Preview READY (8fAMGziGpeLRLP2RB2P2tD3Y24Lc); production smoke separately gated.
