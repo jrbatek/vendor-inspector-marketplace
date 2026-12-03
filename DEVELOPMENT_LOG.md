@@ -2,6 +2,22 @@
 
 This file is the current release/priority index. Detailed implementation notes are recorded in the dated `DEVELOPMENT_LOG_YYYY-MM-DD_*.md` files. Preserve earlier logs.
 
+- December 3: #468 merged at `9c355a3eba4056544876294bc1bbcd57addb4027` after Validate application 47122270806, Autonomous QA 47122270744, exact-head Preview READY 64KXWyv7PByo8iJDGP2ReYnLQ6wA. Production status tracked separately.
+
+- December 3: Priority 4: #469 previous exact-head Validate application 47122194906 and Autonomous QA 47122195678 passed; unchanged qualification draft lock and tests reconciled onto #468 merge. Preserve fictional-only local sample handling and require fresh hosted checks and exact-head Preview READY.
+
+
+- December 3: #469 both hosted workflows failed at test transformation (unexpected closing parenthesis in regex, 660 passing / 1 failing). Replace the malformed regex with exact source substring assertion; execute both corrected tests against exact branch component (2/2 passed). No app change in this correction. Reconciled with #467 merge; fresh hosted checks required.
+
+- December 3: PR #466 merged at `e217795c26fff698cc85ae95d647d4a077c07e21` after exact-head Validate application (47081848229), Autonomous QA (47081848201) and Vercel Preview READY. Production readiness/smoke checked separately. PR #469 reconciled; unchanged application/test blobs; fresh checks required.
+
+- December 3 validation follow-up: Proactively apply the same ES5-compatible Array.from iterator conversion to the qualification test after #468 identified TS2802. Isolated exact iterator expressions compile with tsc --noEmit --strict --target es5 --lib dom,dom.iterable,esnext. Application code unchanged; require fresh mandatory hosted checks and Preview READY.
+
+## December 3, 2026 — qualification sample draft lock
+
+- Priority 4: keep synthetic qualification, issue/expiry date and file fields plus the recommendation shortcut stable during asynchronous local sample-header validation; synchronous ref guard blocks duplicate submissions and finally releases it for success/failure. Preserve pending-verification-only records and all existing file checks. Disabled controls have explicit readable colors (calculated contrast 6.15:1); isolated wiring/contrast checks passed. Full hosted Validate application, Autonomous QA and exact-head Preview READY required. No live upload, verification, privacy or database changes. Independent of #466/#467/#468 application and tests; reconcile release index sequentially.
+
+
 - December 3: #467 merged at `6889fa447580ce63d1aa3415040281af79671c99` after exact-head Validate application (47082983896), Autonomous QA (47082984051) and Vercel Preview READY. #468 previous head passed both hosted workflows (47083071094, 47083071172); reconcile unchanged app/test blobs against new main and require fresh checks. Production status verified separately.
 
 - December 3: PR #466 merged at `e217795c26fff698cc85ae95d647d4a077c07e21` after exact-head Validate application (47081848229), Autonomous QA (47081848201) and Vercel Preview READY. Production readiness/smoke checked separately. PR #468 reconciled; unchanged application/test blobs; fresh checks required.
