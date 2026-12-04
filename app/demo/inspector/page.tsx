@@ -30,6 +30,10 @@ export default function InspectorDemo(){
  const opportunityTrigger=useRef<HTMLButtonElement | null>(null);
  const opportunityClose=useRef<HTMLButtonElement | null>(null);
  const [section,setSection]=useState<Section>("home"); const region:Region="USA"; const [opp,setOpp]=useState<Opportunity|null>(null); const [notice,setNotice]=useState(""); const [noticeSection,setNoticeSection]=useState<Section|null>(null); const p=PROFILES[region];
+ // Clear opportunity feedback when manual scrolling changes the active section.
+ useEffect(()=>{
+   if(section!=="opportunities"){setNotice("");setNoticeSection(null);}
+ },[section]);
  useEffect(()=>{if(opp)opportunityClose.current?.focus();},[opp]);
  const closeOpportunity=()=>{setOpp(null);opportunityTrigger.current?.focus();};
  const jumpTo=(id:Section,behavior:"auto"|"smooth"="smooth")=>{
