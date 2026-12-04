@@ -2,6 +2,12 @@
 
 This file is the current release/priority index. Detailed implementation notes are recorded in the dated `DEVELOPMENT_LOG_YYYY-MM-DD_*.md` files. Preserve earlier logs.
 
+- December 3: #469 merged at `8c117228f7deb290484bbba30fe9f680b9134556` after exact-head Validate application 47190961486, Autonomous QA 47190961459 and Preview READY 5PftNNhBYZwJ9JD9vcBpybxabrmR. Production READY n8HJ3du5LHx3xTjmfG8urwYdBMF2 and smoke 47248128219 passed. #470 previous exact-head workflows 47191065167 and 47191065115 passed; reconcile unchanged app/test blobs against #469 merge; fresh full checks and preview required.
+
+- December 3: #468 merged at `9c355a3eba4056544876294bc1bbcd57addb4027` after exact-head Validate application 47122270806, Autonomous QA 47122270744, Preview READY 64KXWyv7PByo8iJDGP2ReYnLQ6wA. Production READY 9JauxrSfzqGVnYgyV9A7WA6Hhw3E and smoke 47190748207 passed. #470 failed legacy bare-h2 source assertion; corrected to require new project heading ID and unchanged content; isolated exact regex passed. No app changes; require fresh hosted validation.
+
+- December 3: #467 merged at `6889fa447580ce63d1aa3415040281af79671c99`; Validate application (47082983896), Autonomous QA (47082984051), exact-head Preview READY, exact-main Production READY (Fp1QzFaFQ3mhqy6ZNBfk217qzkPX), production smoke (47121962289) passed. Priority 5: repeated Work History assignment and PDF controls now reference the project heading and unique assignment/report reference via accessible descriptions. Preserves visible labels, ten fictional records, all filters, export URLs and navigation; no production data changes. 23 isolated assertions across both new tests passed; full hosted validation mandatory; local GitHub DNS still unavailable.
+
 - December 3: #468 merged at `9c355a3eba4056544876294bc1bbcd57addb4027` after Validate application 47122270806, Autonomous QA 47122270744, exact-head Preview READY 64KXWyv7PByo8iJDGP2ReYnLQ6wA. Production status tracked separately.
 
 - December 3: Priority 4: #469 previous exact-head Validate application 47122194906 and Autonomous QA 47122195678 passed; unchanged qualification draft lock and tests reconciled onto #468 merge. Preserve fictional-only local sample handling and require fresh hosted checks and exact-head Preview READY.
