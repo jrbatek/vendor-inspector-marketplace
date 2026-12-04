@@ -2,6 +2,8 @@
 
 This file is the current release/priority index. Detailed implementation notes are recorded in the dated `DEVELOPMENT_LOG_YYYY-MM-DD_*.md` files. Preserve earlier logs.
 
+- December 4: #472 merged at `148993127109ae05e890f2a6254ec915844702d5` after exact-head Validate application 47349634665 and Autonomous QA 47349634621 passed and Preview READY BRg2bx8QFpApMfUGYtwjCwmBtFGx. Production verification pending. #473 passed exact-head workflows 47349657220 / 47349656713 and Preview READY 8XLr8vXvvYhZ9UzPUeoHGWKb5bWt; reconcile unchanged validated app/test blobs against #472 merge, preserving main's log; fresh checks required.
+
 - December 4: #471 merged at `ae1020148db98cebac97ee2d610de489dc2b27fb` after both exact-head workflows 47312108763 and 47312108775 passed and Preview READY 7AUj2LCJcxVWS5FAXtcLebSYuuWk. Production verification pending. #472 passed previous full checks 47312148085 / 47312148130 and preview READY. Reconcile unchanged app/test blobs against #471 merge; fresh checks required.
 
 - December 4: #470 merged at `38dd11ccf946a6102f1d2ce6b9823b1613a6cdc2` after exact-head Validate application 47248713631, Autonomous QA 47248712971, and Preview READY DAcAdvYqcpYJao2emxutxPVo6Qwa. Production verification pending. #471 prior exact-head checks 47248728417 and 47248729519 passed; unchanged demo app/test blobs reconciled against current main, fresh checks required.
