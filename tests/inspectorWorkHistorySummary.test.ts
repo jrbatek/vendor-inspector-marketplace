@@ -22,5 +22,5 @@ test("summary is based on shown subset and tabs cannot resurrect an expanded rec
   assert.match(source, /setView\("assignments"\); setOpen\(null\)/);
   assert.match(source, /setView\("reports"\); setOpen\(null\)/);
   assert.match(source, /const choose = .*setOpen\(null\)/);
-  assert.match(source, /<h2>\{row\.project\}<\/h2>/);
+  assert.match(source, /<h2 id=\{"history-project-" \+ row\.id\}>\{row\.project\}<\/h2>/);
 });

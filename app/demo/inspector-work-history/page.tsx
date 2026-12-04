@@ -102,21 +102,21 @@ export default function InspectorWorkHistoryDemo() {
     {shown.length === 0 && <section className="empty"><h2>{invalidDates ? "Invalid completion date range" : "No matching work history"}</h2><p>{invalidDates ? "Your completed-from date is later than your completed-through date. Clear only those dates to keep your other filters." : "Try another client, industry, commodity, status, NCR finding or completed-date range."}</p>{invalidDates ? <button type="button" onClick={clearInvalidDates}>Clear invalid date range</button> : <button type="button" onClick={reset}>Clear filters</button>}</section>}
     <section className="records" aria-label={view === "assignments" ? "Assignments Performed" : "Reports Submitted"}>
       {shown.map(row => <article className="record" key={row.id}>
-        <div className="recordTop"><div><p className="eyebrow">{view === "assignments" ? row.id : row.reportId} · {row.status}</p><h2>{row.project}</h2><p>{row.assignmentType} · {row.client} · {row.industry} · {row.commodity}</p><p>{row.location} · Completed {row.completed}</p></div><span className="status">Synthetic record</span></div>
+        <div className="recordTop"><div><p id={"history-record-" + row.id} className="eyebrow">{view === "assignments" ? row.id : row.reportId} · {row.status}</p><h2 id={"history-project-" + row.id}>{row.project}</h2><p>{row.assignmentType} · {row.client} · {row.industry} · {row.commodity}</p><p>{row.location} · Completed {row.completed}</p></div><span className="status">Synthetic record</span></div>
         {view === "assignments" ? <>
           <p><strong>Performed:</strong> {row.assignmentType} · {row.start} to {row.completed}</p>
-          <button type="button" aria-expanded={open === row.id} aria-controls={open === row.id ? "detail-" + row.id : undefined} onClick={() => setOpen(open === row.id ? null : row.id)}>{open === row.id ? "Close assignment" : "Open assignment"}</button>
+          <button type="button" aria-describedby={"history-project-" + row.id + " history-record-" + row.id} aria-expanded={open === row.id} aria-controls={open === row.id ? "detail-" + row.id : undefined} onClick={() => setOpen(open === row.id ? null : row.id)}>{open === row.id ? "Close assignment" : "Open assignment"}</button>
           {open === row.id && <div id={"detail-" + row.id} className="detail">
             <h3>Completed assignment details</h3><p><strong>Project:</strong> {row.project}</p><p><strong>Supplier / site:</strong> {row.vendor} · {row.location}</p>
             <p><strong>Scope:</strong> {row.assignmentType}</p><p><strong>Closeout:</strong> {row.finding}</p>
             <p><strong>Inspection report:</strong> {row.reportId} · Submitted {row.submitted} · {row.ncr ? "NCR example included" : "No NCR raised"}</p>
-            <a className="pdfLink" href={inspectorWorkReportHref(row)} target="_blank" rel="noopener noreferrer">View sample PDF</a>
-            <a className="pdfLink secondary" href={inspectorWorkReportHref(row,true)}>Download sample PDF</a>
+            <a className="pdfLink" aria-describedby={"history-project-" + row.id + " history-record-" + row.id} href={inspectorWorkReportHref(row)} target="_blank" rel="noopener noreferrer">View sample PDF</a>
+            <a className="pdfLink secondary" aria-describedby={"history-project-" + row.id + " history-record-" + row.id} href={inspectorWorkReportHref(row,true)}>Download sample PDF</a>
           </div>}
         </> : <div className="reportDetails">
           <p><strong>Submitted:</strong> {row.submitted} · <strong>Vendor:</strong> {row.vendor}</p>
           <p>{row.finding}</p><span>{row.ncr ? "NCR example in report" : "No NCR raised"}</span>
-          <div className="actions"><a className="pdfLink" href={inspectorWorkReportHref(row)} target="_blank" rel="noopener noreferrer">Open sample PDF</a><a className="pdfLink secondary" href={inspectorWorkReportHref(row,true)}>Download sample PDF</a></div>
+          <div className="actions"><a className="pdfLink" aria-describedby={"history-project-" + row.id + " history-record-" + row.id} href={inspectorWorkReportHref(row)} target="_blank" rel="noopener noreferrer">Open sample PDF</a><a className="pdfLink secondary" aria-describedby={"history-project-" + row.id + " history-record-" + row.id} href={inspectorWorkReportHref(row,true)}>Download sample PDF</a></div>
         </div>}
       </article>)}
     </section>
