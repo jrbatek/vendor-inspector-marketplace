@@ -30,6 +30,7 @@ export default function InspectorIncomeDemo(){
  const embedded=usePathname()==="/demo/inspector";
  const [year,setYear]=useState<Year>(2026);
  const [pdfBusy,setPdfBusy]=useState(false);
+ const pdfInFlight=useRef(false);
  const [pdfStatus,setPdfStatus]=useState<{year:Year;phase:SyntheticIncomePdfPhase}|null>(null);
  const [paymentOpen,setPaymentOpen]=useState(false);
  const [method,setMethod]=useState("Synthetic direct deposit preference");
@@ -46,6 +47,8 @@ export default function InspectorIncomeDemo(){
  const reportLines=data.map(a=>a.id+" | "+a.project+" | "+a.client+" | "+money(a.gross)+" | "+a.type);
  const documentLink=(title:string,lines:string[])=>sampleDocument(title,year,lines);
  const downloadSyntheticPdf=async()=>{
+   if(pdfInFlight.current)return;
+   pdfInFlight.current=true;
    setPdfBusy(true);
    setPdfStatus({year,phase:"preparing"});
    try {
@@ -61,6 +64,7 @@ export default function InspectorIncomeDemo(){
    } catch {
      setPdfStatus({year,phase:"failed"});
    } finally {
+     pdfInFlight.current=false;
      setPdfBusy(false);
    }
  };
