@@ -42,6 +42,13 @@ try{
   if(await page.locator("article.resource").count()!==25)throw Error("Reset must restore the first 25 fictional resources");
   await page.getByRole("button",{name:"Next page"}).click();
   if(!await page.getByText("Page 2 of 113").first().isVisible())throw Error("Pagination failed");
+  const resultStatus=page.locator(".resultHeader [role=status]");
+  await page.waitForFunction(()=>document.activeElement===document.querySelector(".resultHeader [role=status]"));
+  if(!await resultStatus.evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.bottom<=window.innerHeight}))throw Error("Pagination did not return the reader to the result summary");
+  const previous=page.getByRole("button",{name:"Previous page"});
+  await previous.focus();await previous.press("Enter");
+  await page.waitForFunction(()=>document.activeElement===document.querySelector(".resultHeader [role=status]"));
+  if(!await previous.isDisabled()||!await page.getByText("Page 1 of 113").first().isVisible())throw Error("Keyboard pagination did not restore the first page");
   await page.setViewportSize({width:390,height:844});
   await page.getByRole("combobox",{name:"Region"}).selectOption("Middle East");
   if(!await page.getByRole("status").getByText(/matching synthetic resources/).isVisible())throw Error("Mobile region filter broken");
