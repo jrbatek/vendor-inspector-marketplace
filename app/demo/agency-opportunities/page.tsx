@@ -28,7 +28,7 @@ export default function AgencyOpportunitiesDemo(){
   </section>
   <p role="status" aria-live="polite" className="results">Showing {rows.length} of {AGENCY_DEMO_OPPORTUNITIES.length} synthetic opportunities.</p>
   {rows.length===0&&<section className="empty"><strong>No synthetic opportunities match these filters.</strong><button type="button" onClick={reset}>Show all fictional opportunities</button></section>}
-  <section className="list" aria-label="Searchable fictional opportunities">{rows.map(op=><article key={op.id} className="opportunity">
+  <section className="list" aria-label="Searchable fictional opportunities">{rows.map(op=><article key={op.id} className="opportunity" onKeyDown={e=>{if(e.key!=="Escape"||opened!==op.id)return;e.preventDefault();e.stopPropagation();closePreview();e.currentTarget.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')?.focus();}}>
    <div className="top"><div><small>{op.id} · {op.status}</small><h2>{op.project}</h2><p>{op.client} · {op.location} · {op.discipline}</p></div><div className="rate"><strong>{op.dayRate}</strong><span>{op.scheduled} · {op.duration}</span></div></div>
    <p>Source: {op.type} · Qualification: {op.qualification}</p>
    <div className="actions"><button type="button" aria-expanded={opened===op.id} aria-controls={opened===op.id?"opportunity-details-"+op.id:undefined} onClick={()=>togglePreview(op.id)}>{opened===op.id?"Close Opportunity":"Preview Opportunity"}</button></div>

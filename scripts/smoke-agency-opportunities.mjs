@@ -26,8 +26,14 @@ try{
  assert(!!id&&(await first.getByRole("button",{name:"Close Opportunity"}).getAttribute("aria-controls"))===id,"Expanded preview target missing");
  await first.getByRole("button",{name:"Preview agency interest (demo only)"}).click();
  assert(await first.locator(".interest").isVisible(),"Fictional interest confirmation missing");
- await first.getByRole("button",{name:"Close Opportunity"}).click();
- await first.getByRole("button",{name:"Preview Opportunity"}).click();
+ const interestButton=first.getByRole("button",{name:"Preview agency interest (demo only)"});
+ await interestButton.focus();
+ await interestButton.press("Escape");
+ await detail.waitFor({state:"hidden"});
+ assert(await preview.evaluate(el=>document.activeElement===el),"Escape must restore focus to the original opportunity preview");
+ assert(await preview.getAttribute("aria-expanded")==="false","Escape must collapse the correct preview");
+ assert(await first.locator(".interest").count()===0,"Escape must clear the synthetic interest notice");
+ await preview.press("Enter");
  assert(await first.locator(".interest").count()===0,"Agency opportunity confirmation leaked after closing and reopening preview");
  await page.getByRole("combobox",{name:"Opportunity region"}).selectOption("Europe");
  const remaining=await page.locator("article.opportunity").count();
