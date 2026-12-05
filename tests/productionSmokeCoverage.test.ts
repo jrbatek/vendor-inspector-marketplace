@@ -123,3 +123,27 @@ test("legacy demo routes verify the canonical embedded destinations after redire
   assert.ok(inspectorBrowser.includes('url.pathname === "/demo/inspector" && url.hash === "#work"'), "Chromium must verify legacy route destination");
   assert.doesNotMatch(workflow, /"Inspection History"/, "Do not restore obsolete Client Inspection History route marker");
 });
+
+
+test("production smoke probes both nested synthetic Agency search surfaces with rendered markers",()=>{
+  const routesBlock = workflow.match(/routes=\(\s*([\s\S]*?)\s*\)/)?.[1] ?? "";
+  const expectedBlock = workflow.match(/expected=\(\s*([\s\S]*?)\s*\)/)?.[1] ?? "";
+  const routes = Array.from(routesBlock.matchAll(/"([^"]+)"/g), match => match[1]);
+  const markers = Array.from(expectedBlock.matchAll(/"([^"]+)"/g), match => match[1]);
+  assert.equal(routes.length,markers.length);
+  assert.equal(new Set(routes).size,routes.length);
+  for(const [route,marker,file] of [["/demo/agency-resources","Synthetic sample pool.","app/demo/agency-resources/page.tsx"],["/demo/agency-opportunities","Search all synthetic opportunities","app/demo/agency-opportunities/page.tsx"]]){
+    const index=routes.indexOf(route);
+    assert.ok(index>=0,route);
+    assert.equal(markers[index],marker);
+    assert.ok(fs.readFileSync(file,"utf8").includes(marker),file);
+  }
+});
+
+test("production smoke shell arrays preserve YAML literal-block indentation",()=>{
+  for(const name of ["routes","expected"]){
+    const block=workflow.match(new RegExp("^ {10}"+name+"=\\(\\n([\\s\\S]*?)^ {10}\\)","m"))?.[1];
+    assert.ok(block,name);
+    for(const line of block.split("\n").filter(Boolean))assert.match(line,/^ {12}"[^"]+"$/);
+  }
+});
