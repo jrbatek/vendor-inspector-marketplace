@@ -2,6 +2,8 @@
 
 This file is the current release/priority index. Detailed implementation notes are recorded in the dated `DEVELOPMENT_LOG_YYYY-MM-DD_*.md` files. Preserve earlier logs.
 
+- December 5: #475 merged at `8533ecc7d14dc53ebc722d18d9cfaa9af0352c03` after exact-head Validate application 47507457158 and Autonomous QA 47507457165 passed, Preview READY 2oBq3bkxec29Ff1Pj5B2WcmLZZtA. Production verification pending. #476 prior exact-head workflows 47507588721 / 47507588746 passed and Preview READY 9drumaLK5SDb1tJHba6hJN4fAhdF. Reconciled two non-overlapping roster browser hunks with the newly merged contract test; all other application/test blobs preserved; fresh checks required. #477 has malformed YAML block indentation despite successful application CI; correct before merge.
+
 - December 5: #474 merged at `06624454f5601d48c14d5d17afb99cda84995d82` after Validate application 47465083330 and Autonomous QA 47465083343 passed, exact-head Preview READY WSEvAQuT1v51ZXLwMKBECkPNyYNr. Production verification pending. #475 both checks 47465107954 / 47465107930 passed on previous head; reconcile unchanged app/test blobs; require fresh checks. #476 blocked by legacy roster-preservation assertions; correction underway.
 
 - December 4: #473 merged at `d48e54cb70333d54844701cd83c550cc2f36e8ed` after both exact-head workflows 47414119236 / 47414119297 passed and Preview READY A5A62L55YUDUBmvEXgatJWA5cUZe. Production verification pending. #474 passed both prior workflows 47414146082 / 47414146406 and Preview READY BMUQVemp5JNFQjvXuFMctFGwqKgg; unchanged application/test blobs reconciled on new main. Fresh checks required.
