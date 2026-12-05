@@ -1,14 +1,16 @@
 "use client";
-import {useState} from "react";
+import {useRef,useState} from "react";
 import {AGENCY_DEMO_CONTRACTS,createAgencyDemoContractPdf} from "@/lib/agencyDemoContracts";
 
 export default function AgencyContractsPanel(){
  const [opened,setOpened]=useState<string|null>(null);
  const [downloading,setDownloading]=useState<string|null>(null);
+ const downloadInFlight=useRef(false);
  const [feedback,setFeedback]=useState<{id:string;kind:"success"|"error"}|null>(null);
  const download=async(id:string)=>{
   const contract=AGENCY_DEMO_CONTRACTS.find(row=>row.id===id);
-  if(!contract)return;
+  if(!contract||downloadInFlight.current)return;
+  downloadInFlight.current=true;
   setFeedback(null);setDownloading(id);
   try{
    const uri=await createAgencyDemoContractPdf(contract);
@@ -17,7 +19,7 @@ export default function AgencyContractsPanel(){
    document.body.append(link);link.click();link.remove();
    setFeedback({id,kind:"success"});
   }catch{setFeedback({id,kind:"error"});}
-  finally{setDownloading(null);}
+  finally{downloadInFlight.current=false;setDownloading(null);}
  };
  return <div className="contractsPanel">
   <h3>Contracts & Commercials</h3>
@@ -31,7 +33,7 @@ export default function AgencyContractsPanel(){
     <div className="actions">
      <button type="button" aria-expanded={opened===contract.id} aria-controls={opened===contract.id?"contract-details-"+contract.id:undefined}
       onClick={()=>{setFeedback(null);setOpened(current=>current===contract.id?null:contract.id);}}>{opened===contract.id?"Close contract details":"Open contract details"}</button>
-     <button type="button" disabled={downloading===contract.id} onClick={()=>void download(contract.id)} aria-label={"Download fictional PDF "+contract.id}>
+     <button type="button" disabled={downloading!==null} onClick={()=>void download(contract.id)} aria-label={"Download fictional PDF "+contract.id}>
       {downloading===contract.id?"Generating sample PDF...":"Download fictional PDF"}
      </button>
     </div>
