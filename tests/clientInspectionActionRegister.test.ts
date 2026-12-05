@@ -95,3 +95,15 @@ test("retired Inspector Reports bookmark must resolve in Chromium to same-origin
  assert.ok(browser.includes("await page.waitForURL(url => isLegacyReportsDestination(url, new URL(base).origin)"));
  assert.ok(browser.includes("Legacy Reports redirect lost synthetic demo disclosure"));
 });
+
+test("action register links distinguish fictional inspection, project and task for assistive technology",()=>{
+ const page=readFileSync("app/demo/client-inspections/page.tsx","utf8");
+ const smoke=readFileSync("scripts/smoke-client-inspections.mjs","utf8");
+ assert.ok(page.includes('aria-label={`Open inspection ${action.inspectionId} · ${action.project} · ${action.task}`}'));
+ const actions=activeInspectionActionRegister(ACTIVE_DEMO_INSPECTIONS);
+ const names=actions.map(action=>`Open inspection ${action.inspectionId} · ${action.project} · ${action.task}`);
+ assert.equal(new Set(names).size,7);
+ assert.ok(names.every(name=>name.startsWith("Open inspection DEMO-ACT-")));
+ assert.ok(smoke.includes("Action register needs distinct accessible inspection link names"));
+ assert.ok(smoke.includes("Action register accessible names must identify the matching fictional inspection"));
+});

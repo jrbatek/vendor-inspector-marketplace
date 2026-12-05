@@ -433,6 +433,13 @@ try{
  // Cross-filtered synthetic action register provides direct entry into open inspection detail.
  const actionRegister=page.getByRole("region",{name:"Outstanding action register"});
  assert(await actionRegister.locator("tbody tr").count()===7,"Action register must show all seven fictional outstanding actions");
+ const actionLinks=await actionRegister.locator("tbody tr").evaluateAll(rows=>rows.map(row=>{
+   const link=row.querySelector("a");
+   return {name:link?.getAttribute("aria-label"),href:link?.getAttribute("href"),text:row.textContent};
+ }));
+ assert(actionLinks.length===7 && new Set(actionLinks.map(link=>link.name)).size===7,"Action register needs distinct accessible inspection link names");
+ assert(actionLinks.every(link=>link.name?.startsWith("Open inspection ") && link.href?.startsWith("#inspection-") && link.name.includes(link.href.slice("#inspection-".length)) && link.text?.includes(link.href.slice("#inspection-".length))),"Action register accessible names must identify the matching fictional inspection");
+
  assert((await actionRegister.locator("tbody tr").first().innerText()).includes("Overdue"),"Oldest action should be flagged overdue");
  assert((await actionRegister.locator("tbody tr").nth(1).innerText()).includes("Due today"),"Second action should be flagged due today");
  await actionRegister.getByRole("link",{name:"Open inspection"}).first().click();
