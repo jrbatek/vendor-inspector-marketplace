@@ -118,8 +118,8 @@ try{
   await page.locator("#agency-roster-error").getByText(/CSV file is empty/).waitFor({state:"visible",timeout:8000});
   if(!await page.locator("#agency-roster-error").getByText(/CSV file is empty/).isVisible())
     throw Error("Agency empty CSV should show a readable, actionable warning");
-  if((await page.locator("#agency-roster-preview").innerText())!==uploadSummary)
-    throw Error("Agency empty CSV erased the previous valid synthetic roster preview");
+  if(await page.locator("#agency-roster-preview").count()!==0)
+    throw Error("Agency empty CSV retained stale synthetic roster preview");
   await rosterInput.setInputFiles({
     name:"fictional-roster.csv",mimeType:"text/csv",
     buffer:Buffer.from("Inspector ID,Name,Relationship,Country,Affiliation Status\nSYN-1003,Sample Inspector C,Employee,USA,Pending\n")
@@ -189,6 +189,7 @@ try{
   await page.evaluate(()=>{window.__releaseSlowAgencyCsv=null;});
   await rosterInput.setInputFiles(slowFile);
   await page.waitForFunction(()=>typeof window.__releaseSlowAgencyCsv==="function");
+  if(await page.locator("#agency-roster-preview").count()!==0)throw Error("Agency pending replacement retained stale counts");
   await page.getByRole("button",{name:"Clear browser-local roster preview"}).click();
   await page.evaluate(csv=>window.__releaseSlowAgencyCsv(csv),csvHeader+"SYN-2001,Slow Inspector,Employee,USA,Pending\n");
   await page.waitForTimeout(120);
