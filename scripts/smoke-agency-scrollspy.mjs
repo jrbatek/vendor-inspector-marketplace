@@ -231,6 +231,19 @@ try{
  if(pdf.getPageCount()!==1 || !pdf.getTitle()?.includes("SYNTHETIC SAMPLE") ||
     !pdf.getSubject()?.includes("FICTIONAL"))
    throw Error("Downloaded Agency contract PDF lacks explicit nonbinding synthetic content");
+ // Repeated requests in one browser task must not generate duplicate or competing sample PDFs.
+ const downloadButtons=contracts.locator('button[aria-label^="Download fictional PDF"]');
+ await page.waitForFunction(()=>Array.from(document.querySelectorAll('#contracts-commercials button[aria-label^="Download fictional PDF"]')).every(button=>!button.disabled));
+ const repeatedDownloads=[];
+ const trackDownload=event=>repeatedDownloads.push(event.suggestedFilename());
+ page.on("download",trackDownload);
+ const repeatedEvent=page.waitForEvent("download",{timeout:15000});
+ await downloadButtons.evaluateAll(buttons=>{buttons[0].click();buttons[0].click();buttons[1].click();});
+ await repeatedEvent;
+ await page.waitForFunction(()=>Array.from(document.querySelectorAll('#contracts-commercials button[aria-label^="Download fictional PDF"]')).every(button=>!button.disabled));
+ await page.waitForTimeout(300);
+ page.off("download",trackDownload);
+ assert(repeatedDownloads.join(",")==="inspectsource-fictional-SYN-MSA-2026-001.pdf","Concurrent fictional contract PDF generation was not blocked: "+repeatedDownloads.join(","));
  // Contracts must not steal the active section while its heading merely
  // peeks into the viewport bottom and Reports & NCRs remains in view.
  await page.evaluate(()=>{
