@@ -2,6 +2,8 @@
 
 This file is the current release/priority index. Detailed implementation notes are recorded in the dated `DEVELOPMENT_LOG_YYYY-MM-DD_*.md` files. Preserve earlier logs.
 
+- December 6: #479 merged at `9ec33b35ee087500a35f30ba1f139fa2ca1d1d95` after both required workflows 47636403904 / 47636403804 and exact-head Preview READY 3CeaVa8wFNNK61jpAZ1Cg1oqMQFB. Production verification pending. #481 prior CI 47636552757 / 47636552918 and Preview READY G7NUs9Ch4Gh3Z3mfY1bUutTgSxUT; non-log files independent and exact previously tested blobs preserved. Fresh full hosted checks required; local checkout DNS blocked.
+
 - December 6: #477 merged at `1b429ac7e55816b4e84eba8b6d80abdd2d13f449` following both required workflows 47595789118 / 47595789106 and Preview READY 5L1So8y7tmhYBdnNV3j1zzY3aTL1; production smoke pending. #479 Back-to-top URL guard; prior CI 47595814482 / 47595814476 and Preview READY HK1Th69x41P7qS2nQixAKhaWCKrc. Non-log files independent of #477, preserve exact previously tested blobs. Fresh full hosted validation required; local GitHub DNS remains blocked.
 
 - December 5: #478 merged at `406757f196896270cc6bf8630755ef745576959a` after Validate application 47562758827 and Autonomous QA 47562758815 passed and exact-head Preview READY EPX3y4nzsSo9xjrwJHqtkw8deGXq. Production smoke pending. #477 non-log changes verified independent of #478, reconciled against new main; fresh hosted checks required.
