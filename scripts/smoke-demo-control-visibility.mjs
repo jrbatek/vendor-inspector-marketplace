@@ -753,6 +753,22 @@ try {
             if (retained < 500) throw new Error(
               "Demo Back to top " + kind + " navigation unexpectedly snapped back to page start: " + retained);
           }
+          // pushState/replaceState can update the URL without a history event.
+          const originalUrl = page.url();
+          await page.evaluate(() => {
+            const button = document.querySelector('button[aria-label="Back to top"]');
+            if (!button) throw new Error("Shared demo Back to top control missing");
+            window.scrollTo({ top: 850, behavior: "instant" });
+            button.click();
+            const next = new URL(location.href);
+            next.searchParams.set("demo-scroll-regression", "1");
+            history.replaceState(history.state, "", next);
+            window.scrollTo({ top: 750, behavior: "instant" });
+          });
+          await page.waitForTimeout(1100);
+          if (await page.evaluate(() => window.scrollY) < 500)
+            throw new Error("Demo Back to top silently changed URL and unexpectedly snapped back");
+          await page.evaluate(url => { history.replaceState(history.state, "", url); }, originalUrl);
           await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
           await back.waitFor({ state: "hidden", timeout: 5000 });
         }

@@ -76,6 +76,9 @@ export default function DemoBackToTop() {
 
   const backToTop = () => {
     correction.current?.cancel();
+    // App Router history updates can change the URL without popstate/hashchange.
+    // A return started on an older demo destination must not move a newer one.
+    const returnUrl = window.location.href;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     returningToTop.current = true;
     setVisible(true);
@@ -85,11 +88,18 @@ export default function DemoBackToTop() {
     // The button stays mounted but becomes neither visible nor tabbable.
     if (settleTimer.current !== null) window.clearTimeout(settleTimer.current);
     settleTimer.current = window.setTimeout(() => {
+      if (window.location.href !== returnUrl) {
+        returningToTop.current = false;
+        settleTimer.current = null;
+        setVisible(window.scrollY >= SCROLL_THRESHOLD);
+        return;
+      }
       document.getElementById("main-content")?.focus({ preventScroll: true });
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       returningToTop.current = false;
       setVisible(false);
       correction.current?.schedule(() => {
+        if (window.location.href !== returnUrl) return;
         window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       });
       settleTimer.current = null;
