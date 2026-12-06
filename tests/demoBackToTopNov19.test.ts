@@ -85,5 +85,5 @@ test("new user intent and cleanup also cancel the late two-frame correction", ()
   assert.match(component, /const cancelReturn = \(\) => \{[\s\S]*?correction\.current\?\.cancel\(\);\s*if \(!returningToTop\.current\) return/);
   assert.match(component, /return \(\) => \{\s*window\.cancelAnimationFrame\(frame\);\s*correction\.current\?\.cancel\(\)/);
   assert.match(component, /const backToTop = \(\) => \{\s*correction\.current\?\.cancel\(\)/);
-  assert.match(component, /correction\.current\?\.schedule\(\(\) => \{\s*window\.scrollTo\(\{ top: 0, left: 0, behavior: "instant" \}\)/);
+  assert.match(component, /correction\.current\?\.schedule\(\(\) => \{\s*if \(window\.location\.href !== returnUrl\) return;\s*window\.scrollTo\(\{ top: 0, left: 0, behavior: "instant" \}\)/);
 });
