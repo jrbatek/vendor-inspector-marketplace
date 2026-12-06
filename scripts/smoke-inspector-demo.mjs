@@ -489,9 +489,13 @@ try {
     "A month without synthetic events must display a meaningful List empty state");
   assert((await cal.getByRole("status").filter({hasText:"No scheduled demo events"}).innerText()).includes("Not set, not confirmed available"),
     "Empty List must not imply unmarked dates are available");
-  await cal.getByRole("button",{name:"Open Month calendar"}).click();
+  const recoverMonth = cal.getByRole("button",{name:"Open Month calendar"});
+  await recoverMonth.focus();
+  await recoverMonth.press("Enter");
   assert(await tabs.getByRole("button",{name:"Month"}).getAttribute("aria-pressed")==="true",
     "Empty List recovery must return to Month view");
+  assert(await tabs.getByRole("button",{name:"Month"}).evaluate(el=>document.activeElement===el),
+    "Empty List recovery must restore keyboard focus to the Month view control");
   await tabs.getByRole("button",{name:"Week"}).click();
   assert(await cal.getByLabel("Week containing").inputValue()==="2027-02-01","Month jump did not synchronize Week anchor");
   // The Month arrows are month-level navigation even when Week is open.
