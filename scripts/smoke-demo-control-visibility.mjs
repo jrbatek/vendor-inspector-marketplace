@@ -396,6 +396,16 @@ try {
         const exportStatus = page.getByRole("combobox", { name: "Export status" });
         const records = page.locator(".dataPanel tbody tr");
         if (await records.count() !== 5) throw new Error("Client data preview must start with five synthetic inspections");
+        const tableRegion = page.getByRole("region", { name: "Synthetic inspection records table" });
+        await exportStatus.focus();
+        await page.keyboard.press("Tab");
+        if (!await tableRegion.evaluate(el => document.activeElement === el && getComputedStyle(el).outlineStyle === "solid"))
+          throw new Error("Client data table must have a visible keyboard focus target");
+        if (await tableRegion.evaluate(el => el.scrollWidth > el.clientWidth + 10)) {
+          await tableRegion.press("ArrowRight");
+          await page.waitForFunction(() => document.querySelector(".dataPanel .tableWrap").scrollLeft > 0, { timeout: 5000 });
+          await tableRegion.evaluate(el => { el.scrollLeft = 0; });
+        }
         await exportStatus.selectOption("Completed");
         if (await records.count() !== 1 || !(await records.first().innerText()).includes("IS-10428"))
           throw new Error("Client data export status did not isolate the completed synthetic inspection");
