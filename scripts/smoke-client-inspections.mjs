@@ -433,6 +433,17 @@ try{
  // Cross-filtered synthetic action register provides direct entry into open inspection detail.
  const actionRegister=page.getByRole("region",{name:"Outstanding action register"});
  assert(await actionRegister.locator("tbody tr").count()===7,"Action register must show all seven fictional outstanding actions");
+ // The action register is horizontally scrollable on phones and keyboard accessible.
+ await page.setViewportSize({width:390,height:844});
+ const actionTable=actionRegister.getByRole("region",{name:"Synthetic action table",exact:true});
+ await actionRegister.locator('a[download="inspectsource-synthetic-action-register.csv"]').focus();
+ await page.keyboard.press("Tab");
+ assert(await actionTable.evaluate(el=>document.activeElement===el && getComputedStyle(el).outlineStyle==="solid"),"Action table must have a visible keyboard focus target");
+ assert(await actionTable.evaluate(el=>el.scrollWidth>el.clientWidth+10),"Action table must keep its columns in a scrollable mobile region");
+ await actionTable.press("ArrowRight");
+ await page.waitForFunction(()=>document.querySelector(".actionTableWrap").scrollLeft>0,null,{timeout:5000});
+ await actionTable.evaluate(el=>{el.scrollLeft=0;});
+ await page.setViewportSize({width:1366,height:900});
  const actionLinks=await actionRegister.locator("tbody tr").evaluateAll(rows=>rows.map(row=>{
    const link=row.querySelector("a");
    return {name:link?.getAttribute("aria-label"),href:link?.getAttribute("href"),text:row.textContent};
