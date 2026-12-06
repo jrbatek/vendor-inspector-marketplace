@@ -2,6 +2,12 @@
 
 This file is the current release/priority index. Detailed implementation notes are recorded in the dated `DEVELOPMENT_LOG_YYYY-MM-DD_*.md` files. Preserve earlier logs.
 
+- December 5: #478 merged at `406757f196896270cc6bf8630755ef745576959a` after Validate application 47562758827 and Autonomous QA 47562758815 passed and exact-head Preview READY EPX3y4nzsSo9xjrwJHqtkw8deGXq. Production smoke pending. #477 non-log changes verified independent of #478, reconciled against new main; fresh hosted checks required.
+
+- December 5: #476 merged at `e647875cbed7296de4378a0f6c31f06611d349b0` after Validate application 47528128129 and Autonomous QA 47528128101 passed and exact-head Preview READY JAx2FHpudfaLMPFy83wApSt5e2P7. Production verification pending. #477 passed both prior workflows and exact-head preview; non-log file base blobs checked unchanged, branch reconciled; fresh checks required.
+
+- December 5: #477 both prior application workflows 47507716215 / 47507716267 passed and Preview READY FGSKGcYPUXgnCcwCpJimiMkr4iMT; manual review caught four under-indented lines invalidating the production-smoke YAML literal block. Corrected all four to existing indentation, verified removing additions exactly restores main workflow, added indentation regression that rejects original patch and passes corrected version. Fresh checks required. #475 merged at 8533ecc7; #476 reconciled separately.
+
 - December 5: #476 merged at `e647875cbed7296de4378a0f6c31f06611d349b0` after Validate application 47528128129 and Autonomous QA 47528128101 passed and exact-head Preview READY JAx2FHpudfaLMPFy83wApSt5e2P7. Production verification pending. #478 passed both previous workflows 47528367006 / 47528366795 and exact-head preview; non-log file base blobs unchanged; fresh checks required.
 
 - December 5: Client Demo P0 accessibility follow-on: seven outstanding-action register links previously had identical accessible names. Include fictional inspection ID, project and task while preserving visible label, href and existing detail behavior. Added fixture uniqueness and Chromium matching-link regression; isolated seven-name validation and exact source substitution passed. Full local checkout DNS-blocked; mandatory hosted CI and exact-head Preview READY required. Independent of Agency and production smoke work; no live auth/data changes.
